@@ -450,7 +450,7 @@ class DesktopUpdater extends EventEmitter {
     if (this._downloading) {
       return { ok: false, code: "DOWNLOAD_IN_PROGRESS", error: "Download is already in progress." };
     }
-    if (this.state.status !== "available" && !(this.state.status === "error" && this.state.downloadUrl)) {
+    if (this.state.status !== "available" && !((this.state.status === "error" || this.state.status === "offline") && this.state.downloadUrl)) {
       return { ok: false, error: "No update available to download." };
     }
     if (!this.autoUpdater) {

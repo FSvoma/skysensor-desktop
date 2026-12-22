@@ -116,7 +116,7 @@
     const progTxt = $("upd-progress-text");
 
     const isBusyDl = phase === "PREPARING_DOWNLOAD" || phase === "DOWNLOADING" || phase === "VERIFYING" || st.status === "downloading";
-    const canRetryDl = st.status === "error" && Boolean(st.downloadUrl);
+    const canRetryDl = (st.status === "error" || st.status === "offline") && Boolean(st.downloadUrl);
     dlBtn.hidden = !(st.status === "available" || isBusyDl || canRetryDl);
     dlBtn.disabled = isBusyDl;
     dlBtn.textContent = canRetryDl

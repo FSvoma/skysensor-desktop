@@ -256,6 +256,70 @@ await new Promise((r) => setTimeout(r, 400));
 assert.strictEqual(quitOnFail, false, "App must NOT quit when installer failed to launch");
 console.log("  GitHub updater download + PE/SHA-256 + async spawn + failure guard OK");
 
+// Streaming error / interrupted download / invalid SHA-256 / safe retry
+const badHashExe = Buffer.concat([Buffer.from("MZ"), Buffer.alloc(2048, 0x42)]);
+const goodHash = crypto.createHash("sha256").update(badHashExe).digest("hex");
+let dlAttempt = 0;
+const ghRetry = new DesktopUpdater({
+  app: { isPackaged: true },
+  pkgVersion: "0.1.0-alpha.7",
+  userDataDir: path.join(tmpDir, "upd-gh-retry"),
+  fetchImpl: async (url) => {
+    if (String(url).includes("/releases")) {
+      return {
+        ok: true,
+        json: async () => [{
+          tag_name: "v0.1.0-alpha.8",
+          prerelease: true,
+          draft: false,
+          body: `SHA-256: \`${goodHash}\``,
+          html_url: "https://example/a8",
+          assets: [{ name: "SkySensor.Desktop.Setup.0.1.0-alpha.8.exe", size: badHashExe.length, browser_download_url: "https://example/a8.exe" }],
+        }],
+      };
+    }
+    dlAttempt++;
+    if (dlAttempt === 1) {
+      // Interrupted stream midway
+      let i = 0;
+      return {
+        ok: true,
+        headers: { get: () => String(badHashExe.length) },
+        body: {
+          getReader: () => ({
+            read: async () => {
+              if (i++ === 0) return { done: false, value: badHashExe.subarray(0, 1024) };
+              throw new Error("network stream aborted");
+            },
+          }),
+        },
+      };
+    }
+    if (dlAttempt === 2) {
+      // Corrupted bytes (SHA-256 mismatch)
+      const corrupt = Buffer.from(badHashExe);
+      corrupt[100] ^= 0xff;
+      return { ok: true, arrayBuffer: async () => corrupt };
+    }
+    // Attempt 3: valid download succeeds
+    return { ok: true, arrayBuffer: async () => badHashExe };
+  },
+});
+const rChk = await ghRetry.checkForUpdates();
+assert.strictEqual(rChk.state.phase, "UPDATE_AVAILABLE");
+const rInt = await ghRetry.downloadUpdate();
+assert.strictEqual(rInt.ok, false);
+assert.strictEqual(rInt.state.phase, "ERROR");
+assert.ok(!fs.existsSync(path.join(tmpDir, "upd-gh-retry", "updates", "SkySensor.Desktop.Setup.0.1.0-alpha.8.exe.part")), "Partial .part file must be cleaned up");
+const rBadHash = await ghRetry.downloadUpdate();
+assert.strictEqual(rBadHash.ok, false);
+assert.strictEqual(rBadHash.state.phase, "ERROR");
+assert.ok(/SHA-256/i.test(rBadHash.error));
+const rOk = await ghRetry.downloadUpdate();
+assert.strictEqual(rOk.ok, true);
+assert.strictEqual(rOk.state.phase, "DOWNLOAD_COMPLETE");
+console.log("  Stream interrupt + bad SHA-256 cleanup + safe retry OK");
+
 console.log("=== 5. Decoupled IPC Namespaces & Real Ported Engines ===");
 const channels = new Map();
 const fakeIpc = {
