@@ -357,6 +357,60 @@ assert.ok(impSecH.includes('#define SKY_HMAC_KEY "0123456789abcdef0123456789abcd
 assert.ok(impSecH.includes('#define SKY_GATEWAY_AP_URL "http://192.168.4.1/data"'));
 console.log("  Manifest import OK (secrets stripped, credentials written only to skysensor_credentials.h)");
 
+console.log("=== 5d. Windows Diagnostics (14 Checks, No False RPi Errors) ===");
+const diagEngine = require("../src/features/companion/core/diagnostics_engine");
+const byId = (rep) => Object.fromEntries(rep.checks.map((c) => [c.id, c]));
+
+// Case 1: Clean Windows host, no token / no Raspberry Pi configured
+const localWin = await diagEngine.collectLocalWindowsFacts({ baseUrl: "https://skysensor.me", checkDns: false });
+const dUnconf = diagEngine.evaluateDiagnostics({ ok: false, authenticated: false, hasToken: false, baseUrl: "https://skysensor.me", local: localWin });
+assert.strictEqual(dUnconf.checks.length, 14);
+const m1 = byId(dUnconf);
+assert.strictEqual(m1.open_api.status, "not_configured");
+assert.strictEqual(m1.databases.status, "not_configured");
+assert.strictEqual(m1.gateway.status, "not_configured");
+assert.strictEqual(m1.external_sensors.status, "not_configured");
+assert.strictEqual(m1.mqtt_mqtts.status, "not_configured");
+assert.strictEqual(m1.ble_espnow.status, "not_configured");
+assert.strictEqual(m1.hardware_temp.status, "not_supported");
+assert.strictEqual(m1.component_integrity.status, "ok");
+assert.strictEqual(m1.system_services.status, "ok");
+assert.strictEqual(dUnconf.summary.error, 0, "Clean Windows install without token must NOT report false ERRORs");
+
+// Case 2: Token configured, server unreachable
+const dOffline = diagEngine.evaluateDiagnostics({ ok: false, authenticated: false, hasToken: true, httpStatus: 0, networkError: "ETIMEDOUT", baseUrl: "https://skysensor.me", local: localWin });
+const m2 = byId(dOffline);
+assert.strictEqual(m2.reachability.status, "not_connected");
+assert.strictEqual(m2.open_api.status, "not_connected");
+assert.strictEqual(m2.databases.status, "not_connected");
+assert.strictEqual(m2.gateway.status, "not_connected");
+
+// Case 3: Token rejected (HTTP 401)
+const dAuthErr = diagEngine.evaluateDiagnostics({ ok: false, authenticated: false, hasToken: true, httpStatus: 401, baseUrl: "https://skysensor.me", local: localWin });
+const m3 = byId(dAuthErr);
+assert.strictEqual(m3.reachability.status, "ok");
+assert.strictEqual(m3.open_api.status, "error");
+assert.strictEqual(m3.databases.status, "error");
+
+// Case 4: Connected server with active Gateway module and healthy DB
+const dOk = diagEngine.evaluateDiagnostics({
+  ok: true,
+  authenticated: true,
+  hasToken: true,
+  httpStatus: 200,
+  baseUrl: "https://skysensor.me",
+  local: localWin,
+  diagnosticsSnapshot: { api_version: "1.2.0", components: { database: { status: "ok" }, hardware: { cpu_temp_c: 48 } } },
+  modulesSnapshot: [{ node_id: "stamp-1", connection_state: "online", last_transport: "gateway_ap" }],
+});
+const m4 = byId(dOk);
+assert.strictEqual(m4.reachability.status, "ok");
+assert.strictEqual(m4.open_api.status, "ok");
+assert.strictEqual(m4.databases.status, "ok");
+assert.strictEqual(m4.gateway.status, "ok");
+assert.strictEqual(m4.hardware_temp.status, "ok");
+console.log("  Windows diagnostics OK (14/14 checks verified across unconfigured, offline, HTTP 401, and connected states)");
+
 console.log("=== 6. Unified scripts/verify_asar.mjs ===");
 const verifyOut = execFileSync(process.execPath, [path.resolve(__dirname, "..", "scripts", "verify_asar.mjs")], {
   encoding: "utf8",

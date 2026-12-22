@@ -26,12 +26,56 @@ function registerCompanionIpc({ ipcMain, apiClient, updater = null }) {
 
   handle("companion:diagnostics:run", async (_ev, snapshot = null) => {
     if (snapshot) return { ok: true, report: diagnosticsEngine.evaluateDiagnostics(snapshot) };
-    if (!apiClient) return { ok: false, error: "API client unavailable" };
+    const baseUrl = apiClient?.baseUrl || "";
+    const local = await diagnosticsEngine.collectLocalWindowsFacts({ baseUrl, checkDns: true });
+    let token = null;
+    try {
+      token = apiClient?.getToken ? await apiClient.getToken() : null;
+    } catch {
+      token = null;
+    }
+    const hasToken = Boolean(String(token || "").trim());
+
+    if (!apiClient || !hasToken) {
+      const report = diagnosticsEngine.evaluateDiagnostics({
+        ok: false,
+        authenticated: false,
+        hasToken: false,
+        baseUrl,
+        mode: "cloud",
+        local,
+      });
+      return { ok: true, report };
+    }
+
     try {
       const data = await apiClient.request("/api/v1/diagnostics");
-      return { ok: true, report: diagnosticsEngine.evaluateDiagnostics(data || {}) };
+      const diagPayload = data?.data || data || {};
+      const report = diagnosticsEngine.evaluateDiagnostics({
+        ok: true,
+        authenticated: true,
+        hasToken: true,
+        httpStatus: 200,
+        baseUrl,
+        mode: "cloud",
+        diagnosticsSnapshot: diagPayload,
+        modulesSnapshot: Array.isArray(diagPayload.modules) ? diagPayload.modules : [],
+        deviceIdentity: diagPayload.deviceIdentity || { apiVersion: diagPayload.api_version || null, verifiedViaHttps: true },
+        local,
+      });
+      return { ok: true, report };
     } catch (err) {
-      return { ok: false, error: err.message, status: err.status || null };
+      const report = diagnosticsEngine.evaluateDiagnostics({
+        ok: false,
+        authenticated: false,
+        hasToken: true,
+        httpStatus: err.status || 0,
+        networkError: err.status ? null : (err.message || "unreachable"),
+        baseUrl,
+        mode: "cloud",
+        local,
+      });
+      return { ok: true, report };
     }
   });
 

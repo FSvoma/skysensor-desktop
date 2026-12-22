@@ -910,13 +910,37 @@
       lastChecksText = "";
       return;
     }
+    const statusLabel = (st) => {
+      const map = {
+        ok: "OK",
+        pass: "OK",
+        warning: "WARNING",
+        warn: "WARNING",
+        error: "ERROR",
+        err: "ERROR",
+        not_configured: lang === "en" ? "NOT CONFIGURED" : "NENÍ NASTAVENO",
+        not_connected: lang === "en" ? "NOT CONNECTED" : "NEPŘIPOJENO",
+        not_supported: lang === "en" ? "NOT SUPPORTED" : "NEPODPOROVÁNO",
+      };
+      return map[st] || st.toUpperCase();
+    };
+    const badgeKind = (st) => {
+      if (st === "ok" || st === "pass") return "ok";
+      if (st === "error" || st === "err") return "err";
+      return "warn";
+    };
     const lines = [];
     for (const c of checks) {
       const st = String(c.status || "ok").toLowerCase();
-      const kind = st === "ok" || st === "pass" ? "ok" : (st === "warning" || st === "warn" ? "warn" : "err");
-      const title = c.label || c.name || c.title || c.id || "Check";
-      const detail = c.detail || c.message || c.summary || "";
-      lines.push(`[${st.toUpperCase()}] ${title}${detail ? " — " + detail : ""}`);
+      const kind = badgeKind(st);
+      const title = lang === "en"
+        ? (c.title_en || c.label || c.name || c.title || c.id || "Check")
+        : (c.title_cs || c.label || c.name || c.title || c.id || "Kontrola");
+      const detail = lang === "en"
+        ? (c.detail_en || c.detail || c.message || c.summary || "")
+        : (c.detail_cs || c.detail || c.message || c.summary || "");
+      const rec = lang === "en" ? (c.recommendation_en || "") : (c.recommendation_cs || "");
+      lines.push(`[${statusLabel(st)}] ${title}${detail ? " — " + detail : ""}${rec ? " (" + rec + ")" : ""}`);
       const row = document.createElement("div");
       row.className = "check-row";
       const meta = document.createElement("div");
@@ -929,9 +953,26 @@
         sp.textContent = detail;
         meta.appendChild(sp);
       }
+      if (rec) {
+        const recEl = document.createElement("span");
+        recEl.className = "muted";
+        recEl.textContent = rec;
+        meta.appendChild(recEl);
+      }
+      if (c.needsSetup) {
+        const setupBtn = document.createElement("button");
+        setupBtn.type = "button";
+        setupBtn.className = "secondary";
+        setupBtn.textContent = lang === "en" ? "Open connection settings" : "Otevřít nastavení připojení";
+        setupBtn.addEventListener("click", () => {
+          document.querySelector('[data-tab="settings"], [data-tab="connection"]')?.click();
+          $("inp-url")?.focus();
+        });
+        meta.appendChild(setupBtn);
+      }
       const badge = document.createElement("span");
       badge.className = `badge ${kind}`;
-      badge.textContent = st.toUpperCase();
+      badge.textContent = statusLabel(st);
       row.append(meta, badge);
       panel.appendChild(row);
     }
@@ -952,14 +993,20 @@
   async function runAndRenderStationChecks() {
     setBadge("comp-diag-badge", "…", "warn");
     const res = await window.skyDesktop.companion.runDiagnostics();
-    setBadge("comp-diag-badge", res?.ok ? "OK" : (lang === "en" ? "Unavailable" : "Nedostupné"), res?.ok ? "ok" : "err");
     if (res?.ok) {
       const checks = res.report?.checks || [];
-      $("comp-diag-summary").textContent = lang === "en" ? `All good (${checks.length} checks).` : `V pořádku (${checks.length} kontrol).`;
+      const sum = res.report?.summary || {};
+      const hasErr = (sum.error || 0) > 0;
+      const hasWarn = (sum.warning || 0) > 0 || (sum.not_configured || 0) > 0 || (sum.not_connected || 0) > 0;
+      setBadge("comp-diag-badge", hasErr ? "ERROR" : hasWarn ? "WARNING" : "OK", hasErr ? "err" : hasWarn ? "warn" : "ok");
+      $("comp-diag-summary").textContent = lang === "en"
+        ? `OK: ${sum.ok || 0} · Warning: ${sum.warning || 0} · Error: ${sum.error || 0} · Not configured: ${sum.not_configured || 0} · Not connected: ${sum.not_connected || 0} · Not supported: ${sum.not_supported || 0}`
+        : `OK: ${sum.ok || 0} · Varování: ${sum.warning || 0} · Chyby: ${sum.error || 0} · Nenastaveno: ${sum.not_configured || 0} · Nepřipojeno: ${sum.not_connected || 0} · Nepodporováno: ${sum.not_supported || 0}`;
       renderChecksPanel(checks);
     } else {
+      setBadge("comp-diag-badge", lang === "en" ? "Unavailable" : "Nedostupné", "err");
       $("comp-diag-summary").textContent = friendlyError(res?.error, res?.status || null);
-      renderChecksPanel([{ name: lang === "en" ? "Station diagnostics" : "Diagnostika stanice", status: "err", detail: friendlyError(res?.error, res?.status || null) }]);
+      renderChecksPanel([{ title_cs: "Diagnostika stanice", title_en: "Station diagnostics", status: "error", detail_cs: friendlyError(res?.error, res?.status || null), detail_en: friendlyError(res?.error, res?.status || null) }]);
     }
     setJson("out-companion", res);
   }
