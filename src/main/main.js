@@ -46,7 +46,12 @@ function bootstrap() {
     baseUrl: initial.baseUrl || DEFAULT_BASE_URL,
     getToken: async () => store.load().apiToken || null,
   });
-  const updater = new DesktopUpdater({ app, pkgVersion: pkg.version, userDataDir });
+  const updater = new DesktopUpdater({
+    app,
+    pkgVersion: pkg.version,
+    userDataDir,
+    openPathImpl: (p) => shell.openPath(p),
+  });
 
   registerDesktopIpc({ ipcMain, store, apiClient, updater });
   registerCompanionIpc({ ipcMain, apiClient, updater });

@@ -2,7 +2,7 @@
 
 **SkySensor Desktop** sjednocuje nástroje **Companion Tools** a **Firmware Builder** do jedné desktopové aplikace pro Windows.
 
-- **Aktuální verze:** `0.1.0-alpha.4`
+- **Aktuální verze:** `0.1.0-alpha.5`
 - **Nejnovější vydání:** [GitHub Releases](https://github.com/FSvoma/skysensor-desktop/releases/latest)
 
 ## Hlavní funkce

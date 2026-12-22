@@ -4,6 +4,7 @@ dist-release/
 dist-release-v2/
 dist-release-v3/
 dist-release-v4/
+dist-release-v5/
 *.exe
 *.blockmap
 *.log

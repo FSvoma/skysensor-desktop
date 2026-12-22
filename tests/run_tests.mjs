@@ -79,10 +79,10 @@ assert.ok(!errParsed.message.includes("\n"), "Error message must be single-line"
 assert.ok(errParsed.message.includes("503"));
 
 // Unsigned build guard + busy guard
-const installGuard = updater.installNow();
+const installGuard = await updater.installNow();
 assert.strictEqual(installGuard.code, "UNSIGNED_BUILD_GUARD");
 updater.setBusy(true, "firmware_flash");
-const busyGuard = updater.installNow({ forceUnsignedConfirmed: true });
+const busyGuard = await updater.installNow({ forceUnsignedConfirmed: true });
 assert.ok(/firmware_flash/.test(busyGuard.error));
 updater.setBusy(false);
 console.log("  DesktopUpdater OK (beta.yml->latest.yml fallback, readable errors, guards)");
@@ -130,7 +130,7 @@ assert.strictEqual(missHashRes.code, "MISSING_HASH");
 let quitCalled = false;
 fakeAu.quitAndInstall = () => { quitCalled = true; };
 updater.state.status = "downloaded";
-const blockedInstall = updater.installNow({
+const blockedInstall = await updater.installNow({
   forceUnsignedConfirmed: true,
   verification: { artifactPath: badArtPath, expectedSha256: artHash, manifestBytes, signatureBytes: sigBytes, publicKeyPem: pubPem },
 });
@@ -226,15 +226,35 @@ const fDl = await ghFlow.downloadUpdate();
 assert.strictEqual(fDl.ok, true);
 assert.strictEqual(fDl.state.status, "downloaded");
 assert.ok(fs.existsSync(fDl.path));
-const fGuard = ghFlow.installNow();
+const fGuard = await ghFlow.installNow();
 assert.strictEqual(fGuard.code, "UNSIGNED_BUILD_GUARD");
-const fInst = ghFlow.installNow({ forceUnsignedConfirmed: true });
+const fInst = await ghFlow.installNow({ forceUnsignedConfirmed: true });
 assert.strictEqual(fInst.ok, true);
 assert.strictEqual(fInst.mode, "spawned_installer");
 assert.strictEqual(spawnedPath, fDl.path);
-await new Promise((r) => setTimeout(r, 380));
+await new Promise((r) => setTimeout(r, 420));
 assert.strictEqual(appQuitCalled, true, "App must quit after spawning installer");
-console.log("  GitHub updater download + PE/SHA-256 + installer spawn + quit OK");
+
+// Real async spawn failure must NOT quit the app and must fall back cleanly or return LAUNCH_FAILED
+let quitOnFail = false;
+const ghFail = new DesktopUpdater({
+  app: { isPackaged: true, quit: () => { quitOnFail = true; } },
+  pkgVersion: "0.1.0-alpha.4",
+  userDataDir: path.join(tmpDir, "upd-gh-fail"),
+});
+ghFail.downloadedPath = fDl.path;
+ghFail.state.status = "downloaded";
+ghFail._spawnImpl = () => {
+  const e = new EventEmitter();
+  setTimeout(() => e.emit("error", new Error("EACCES: permission denied")), 10);
+  return e;
+};
+const failRes = await ghFail.installNow({ forceUnsignedConfirmed: true });
+assert.strictEqual(failRes.ok, false);
+assert.strictEqual(failRes.code, "LAUNCH_FAILED");
+await new Promise((r) => setTimeout(r, 400));
+assert.strictEqual(quitOnFail, false, "App must NOT quit when installer failed to launch");
+console.log("  GitHub updater download + PE/SHA-256 + async spawn + failure guard OK");
 
 console.log("=== 5. Decoupled IPC Namespaces & Real Ported Engines ===");
 const channels = new Map();

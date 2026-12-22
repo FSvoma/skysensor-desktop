@@ -152,15 +152,40 @@
     renderUpdater(res?.state || res);
   });
   $("btn-upd-install").addEventListener("click", async () => {
-    let res = await window.skyDesktop.updater.installNow();
-    if (!res?.ok && res?.code === "UNSIGNED_BUILD_GUARD") {
-      const confirmed = confirm(lang === "en"
-        ? "This build is not Authenticode-signed. Launch the downloaded installer and restart SkySensor Desktop now?"
-        : "Toto sestavení není digitálně podepsáno. Spustit stažený instalátor a restartovat SkySensor Desktop?");
-      if (!confirmed) return;
-      res = await window.skyDesktop.updater.installNow({ forceUnsignedConfirmed: true });
+    const btn = $("btn-upd-install");
+    const statusEl = $("upd-status");
+    const showLaunching = () => {
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = lang === "en" ? "Launching installer…" : "Spouštím instalátor…";
+      setBadge("upd-badge", lang === "en" ? "Launching" : "Spouštím", "warn");
+    };
+    const showError = (msg) => {
+      if (btn) btn.disabled = false;
+      const reason = friendlyError(msg || (lang === "en" ? "Unknown error" : "Neznámá chyba"));
+      if (statusEl) statusEl.textContent = lang === "en"
+        ? `Failed to launch installer: ${reason}`
+        : `Instalaci se nepodařilo spustit: ${reason}`;
+      setBadge("upd-badge", "error", "err");
+    };
+    try {
+      let res = await window.skyDesktop.updater.installNow();
+      if (!res?.ok && res?.code === "UNSIGNED_BUILD_GUARD") {
+        const confirmed = confirm(lang === "en"
+          ? "This build is not Authenticode-signed. Launch the downloaded installer and restart SkySensor Desktop now?"
+          : "Toto sestavení není digitálně podepsáno. Spustit stažený instalátor a restartovat SkySensor Desktop?");
+        if (!confirmed) return;
+        showLaunching();
+        res = await window.skyDesktop.updater.installNow({ forceUnsignedConfirmed: true });
+      }
+      if (res?.ok) {
+        if (statusEl) statusEl.textContent = lang === "en" ? "Installer launched." : "Instalátor spuštěn.";
+        setBadge("upd-badge", lang === "en" ? "Installing" : "Instaluji", "ok");
+      } else {
+        showError(res?.error);
+      }
+    } catch (err) {
+      showError(err?.message);
     }
-    if (!res?.ok) $("upd-status").textContent = friendlyError(res?.error);
   });
 
   $("lnk-device-settings").addEventListener("click", (e) => {

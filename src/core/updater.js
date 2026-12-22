@@ -169,15 +169,18 @@ class DesktopUpdater extends EventEmitter {
     userDataDir,
     autoUpdaterImpl = null,
     fetchImpl = null,
+    openPathImpl = null,
     releasesApiUrl = DEFAULT_RELEASES_API_URL,
   } = {}) {
     super();
     this.app = app;
-    this.currentVersion = pkgVersion || "0.1.0-alpha.3";
+    this.currentVersion = pkgVersion || "0.1.0-alpha.5";
     this.userDataDir = userDataDir || process.cwd();
     this.prefsPath = path.join(this.userDataDir, "desktop-updater-prefs.json");
+    this.logPath = path.join(this.userDataDir, "updater.log");
     this.releasesApiUrl = releasesApiUrl;
     this._fetchImpl = fetchImpl || (typeof fetch === "function" ? fetch : null);
+    this._openPathImpl = openPathImpl || null;
     this._spawnImpl = null;
     this.busy = false;
     this.busyReason = null;
@@ -264,6 +267,16 @@ class DesktopUpdater extends EventEmitter {
 
   _emitState() {
     this.emit("state", this.getState());
+  }
+
+  _log(event, detail = "") {
+    try {
+      fs.mkdirSync(path.dirname(this.logPath), { recursive: true });
+      const safe = String(detail || "")
+        .replace(/sks_[A-Za-z0-9_-]{8,}/g, "[REDACTED_TOKEN]")
+        .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, "Bearer [REDACTED]");
+      fs.appendFileSync(this.logPath, `${new Date().toISOString()} [${event}] ${safe}\n`, "utf8");
+    } catch {}
   }
 
   _formatError(err) {
@@ -479,20 +492,24 @@ class DesktopUpdater extends EventEmitter {
     }
   }
 
-  installNow({ forceUnsignedConfirmed = false, verification = null } = {}) {
+  async installNow({ forceUnsignedConfirmed = false, verification = null } = {}) {
     if (this.busy) {
-      return { ok: false, error: `Update installation blocked during active operation: ${this.busyReason}` };
+      const msg = `Update installation blocked during active operation: ${this.busyReason}`;
+      this._log("install_blocked", msg);
+      return { ok: false, error: msg };
     }
     if (verification) {
       const check = verifyUpdateArtifact(verification);
       if (!check.ok) {
         this.state.status = "error";
         this.state.error = check.error;
+        this._log("install_verify_failed", check.error);
         this._emitState();
         return { ok: false, code: check.code, error: check.error };
       }
     }
     if (!this.isSigned && !forceUnsignedConfirmed) {
+      this._log("install_unsigned_guard", "Awaiting user confirmation for unsigned build");
       return {
         ok: false,
         code: "UNSIGNED_BUILD_GUARD",
@@ -500,31 +517,127 @@ class DesktopUpdater extends EventEmitter {
       };
     }
     if (this.autoUpdater && this.state.status === "downloaded") {
+      this._log("install_electron_updater", this.state.availableVersion || "");
       this.autoUpdater.quitAndInstall(false, true);
-      return { ok: true };
+      return { ok: true, mode: "electron_updater" };
     }
-    if (this.downloadedPath && this.state.status === "downloaded" && fs.existsSync(this.downloadedPath)) {
-      const spawner = this._spawnImpl || spawn;
-      try {
-        const child = spawner(this.downloadedPath, [], {
-          detached: true,
-          stdio: "ignore",
-          windowsHide: false,
-        });
-        if (child && typeof child.unref === "function") child.unref();
-        if (this.app && typeof this.app.quit === "function") {
-          setTimeout(() => {
-            try { this.app.quit(); } catch {}
-          }, 300);
-        }
-        return { ok: true, path: this.downloadedPath, mode: "spawned_installer" };
-      } catch (err) {
-        const parsed = this._applyError(err);
+    const targetPath = this.downloadedPath || this.state.downloadedPath || "";
+    if (!targetPath || this.state.status !== "downloaded") {
+      this._log("install_no_file", `status=${this.state.status}`);
+      return { ok: false, code: "NO_UPDATE_FILE", error: "No downloaded update ready to install." };
+    }
+    if (!fs.existsSync(targetPath)) {
+      const msg = `Downloaded installer file not found: ${path.basename(targetPath)}`;
+      this.state.status = "error";
+      this.state.error = msg;
+      this._log("install_missing_file", targetPath);
+      this._emitState();
+      return { ok: false, code: "ARTIFACT_NOT_FOUND", error: msg };
+    }
+
+    // Re-verify PE header and declared SHA-256 right before launching
+    try {
+      const fd = fs.openSync(targetPath, "r");
+      const hdr = Buffer.alloc(2);
+      fs.readSync(fd, hdr, 0, 2, 0);
+      fs.closeSync(fd);
+      if (hdr[0] !== 0x4D || hdr[1] !== 0x5A) {
+        throw new Error("Installer file is not a valid Windows executable (.exe).");
+      }
+    } catch (err) {
+      this.state.status = "error";
+      this.state.error = err.message;
+      this._log("install_bad_pe", err.message);
+      this._emitState();
+      return { ok: false, code: "INVALID_EXECUTABLE", error: err.message };
+    }
+    const shaMatch = String(this.state.releaseNotes || "").match(/SHA-256[^a-fA-F0-9]{0,16}([a-fA-F0-9]{64})/i);
+    if (shaMatch) {
+      const check = verifyUpdateArtifact({
+        artifactPath: targetPath,
+        expectedSha256: shaMatch[1].toLowerCase(),
+        requireSignature: false,
+      });
+      if (!check.ok) {
+        this.state.status = "error";
+        this.state.error = check.error;
+        this._log("install_sha_mismatch", check.error);
         this._emitState();
-        return { ok: false, error: parsed.message || "Failed to launch installer." };
+        return { ok: false, code: check.code, error: check.error };
+      }
+      this._log("install_sha_ok", check.sha256);
+    }
+
+    const spawner = this._spawnImpl || spawn;
+    this._log("spawn_start", targetPath);
+    let launched = false;
+    let launchError = null;
+    try {
+      const child = spawner(targetPath, [], {
+        detached: true,
+        stdio: "ignore",
+        windowsHide: false,
+      });
+      if (child && typeof child.once === "function") {
+        launched = await new Promise((resolve) => {
+          let settled = false;
+          const finish = (ok, err = null) => {
+            if (settled) return;
+            settled = true;
+            if (err) launchError = err;
+            resolve(ok);
+          };
+          child.once("spawn", () => finish(true));
+          child.once("error", (err) => finish(false, err));
+          // Safety timeout if a custom mock child doesn't emit 'spawn'
+          setTimeout(() => finish(true), 250);
+        });
+      } else {
+        launched = true;
+      }
+      if (launched && child && typeof child.unref === "function") child.unref();
+    } catch (err) {
+      launchError = err;
+      launched = false;
+    }
+
+    // Windows fallback: if direct spawn failed (e.g. UAC/EACCES/SmartScreen), use shell.openPath
+    if (!launched && this._openPathImpl) {
+      this._log("shell_fallback_start", launchError?.message || "spawn_failed");
+      try {
+        const openErr = await this._openPathImpl(targetPath);
+        if (!openErr) {
+          launched = true;
+          this._log("shell_fallback_ok", targetPath);
+        } else {
+          launchError = new Error(String(openErr));
+          this._log("shell_fallback_error", String(openErr));
+        }
+      } catch (err) {
+        launchError = err;
+        this._log("shell_fallback_exception", err.message);
       }
     }
-    return { ok: false, error: "No downloaded update ready to install." };
+
+    if (!launched) {
+      const reason = launchError?.message || "Windows refused to launch the installer.";
+      this.state.status = "error";
+      this.state.error = reason;
+      this._log("install_failed", reason);
+      this._emitState();
+      return { ok: false, code: "LAUNCH_FAILED", error: reason };
+    }
+
+    this._log("install_launched", targetPath);
+    if (this.app && typeof this.app.quit === "function") {
+      setTimeout(() => {
+        try {
+          this._log("app_quit", "Closing old instance for installer");
+          this.app.quit();
+        } catch {}
+      }, 350);
+    }
+    return { ok: true, path: targetPath, mode: "spawned_installer" };
   }
 }
 
