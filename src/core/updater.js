@@ -5,6 +5,101 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
+const DEFAULT_GITHUB_REPO = "FSvoma/skysensor-desktop";
+const DEFAULT_RELEASES_API_URL = `https://api.github.com/repos/${DEFAULT_GITHUB_REPO}/releases?per_page=20`;
+
+/**
+ * Parse semver string with optional leading 'v'/'V' and prerelease identifiers.
+ * Example: "v0.1.0-alpha.2" -> { major: 0, minor: 1, patch: 0, prerelease: ["alpha", 2], raw: "0.1.0-alpha.2" }
+ */
+function parseSemver(input) {
+  const clean = String(input || "").trim().replace(/^v/i, "");
+  const m = clean.match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
+  if (!m) return null;
+  const prerelease = m[4]
+    ? m[4].split(".").map((part) => (/^\d+$/.test(part) ? Number(part) : part.toLowerCase()))
+    : [];
+  return {
+    major: Number(m[1]),
+    minor: Number(m[2]),
+    patch: Number(m[3]),
+    prerelease,
+    isPrerelease: prerelease.length > 0,
+    raw: clean,
+  };
+}
+
+/**
+ * Compare two semver strings according to SemVer 2.0.0.
+ * Returns -1 if a < b, 0 if a == b, 1 if a > b.
+ */
+function compareSemver(aStr, bStr) {
+  const a = typeof aStr === "object" ? aStr : parseSemver(aStr);
+  const b = typeof bStr === "object" ? bStr : parseSemver(bStr);
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  for (const field of ["major", "minor", "patch"]) {
+    if (a[field] !== b[field]) return a[field] < b[field] ? -1 : 1;
+  }
+  const ap = a.prerelease;
+  const bp = b.prerelease;
+  if (ap.length === 0 && bp.length === 0) return 0;
+  if (ap.length === 0) return 1; // stable > prerelease
+  if (bp.length === 0) return -1;
+  const len = Math.max(ap.length, bp.length);
+  for (let i = 0; i < len; i++) {
+    if (i >= ap.length) return -1;
+    if (i >= bp.length) return 1;
+    const x = ap[i];
+    const y = bp[i];
+    if (x === y) continue;
+    const xNum = typeof x === "number";
+    const yNum = typeof y === "number";
+    if (xNum && yNum) return x < y ? -1 : 1;
+    if (xNum) return -1;
+    if (yNum) return 1;
+    return String(x) < String(y) ? -1 : 1;
+  }
+  return 0;
+}
+
+/**
+ * Pick the highest eligible release from a GitHub Releases API array.
+ * - `stable` channel strictly excludes prereleases.
+ * - `beta` channel includes both stable and prerelease builds (alpha/beta/rc).
+ */
+function selectLatestRelease(releases, currentVersion, channel = "stable") {
+  const current = parseSemver(currentVersion);
+  const allowPre = channel === "beta";
+  let best = null;
+  for (const rel of Array.isArray(releases) ? releases : []) {
+    if (!rel || rel.draft) continue;
+    const ver = parseSemver(rel.tag_name || rel.name || "");
+    if (!ver) continue;
+    const isPre = Boolean(rel.prerelease) || ver.isPrerelease;
+    if (!allowPre && isPre) continue;
+    if (current && compareSemver(ver, current) <= 0) continue;
+    if (!best || compareSemver(ver, best.ver) > 0) {
+      const assets = Array.isArray(rel.assets) ? rel.assets : [];
+      const exeAsset = assets.find((a) => /\.exe$/i.test(a.name || "")) || null;
+      best = {
+        ver,
+        version: ver.raw,
+        tagName: rel.tag_name || `v${ver.raw}`,
+        name: rel.name || rel.tag_name || ver.raw,
+        prerelease: isPre,
+        releaseNotes: String(rel.body || ""),
+        htmlUrl: String(rel.html_url || ""),
+        downloadUrl: exeAsset ? String(exeAsset.browser_download_url || "") : "",
+        assetName: exeAsset ? String(exeAsset.name || "") : "",
+        assetSize: exeAsset ? Number(exeAsset.size || 0) : 0,
+      };
+    }
+  }
+  return best;
+}
+
 /**
  * Cryptographically verify a downloaded update artifact and optional signed manifest.
  * Fails closed on missing hash, mismatched SHA-256, missing signature, or tampered bytes.
@@ -61,26 +156,43 @@ function verifyUpdateArtifact({
 
 /**
  * Unified Safe Auto-Updater for SkySensor Desktop.
- * - Beta/Stable channels with beta.yml -> latest.yml HTTP 404 fallback.
- * - Clean single-line error messages (never raw stack traces or bare "error").
- * - Offline-safe, allowDowngrade=false, busy guard, and UNSIGNED_BUILD_GUARD.
+ * - Uses GitHub Releases API directly when electron-updater is absent (supports prereleases
+ *   and real v-prefixed SemVer tags on Beta/Stable channels without requiring beta.yml/latest.yml).
+ * - Still supports injected electron-updater implementation for unit tests or signed builds.
+ * - Never returns `not_available` when a check actually failed due to network or HTTP errors.
  */
 class DesktopUpdater extends EventEmitter {
-  constructor({ app, pkgVersion, userDataDir, autoUpdaterImpl = null } = {}) {
+  constructor({
+    app,
+    pkgVersion,
+    userDataDir,
+    autoUpdaterImpl = null,
+    fetchImpl = null,
+    releasesApiUrl = DEFAULT_RELEASES_API_URL,
+  } = {}) {
     super();
     this.app = app;
-    this.currentVersion = pkgVersion || "0.1.0-alpha.1";
+    this.currentVersion = pkgVersion || "0.1.0-alpha.3";
     this.userDataDir = userDataDir || process.cwd();
     this.prefsPath = path.join(this.userDataDir, "desktop-updater-prefs.json");
+    this.releasesApiUrl = releasesApiUrl;
+    this._fetchImpl = fetchImpl || (typeof fetch === "function" ? fetch : null);
     this.busy = false;
     this.busyReason = null;
     this.isSigned = Boolean(app && app.isPackaged && process.env.SKYSENSOR_SIGNED_BUILD === "1");
     this.autoUpdater = null;
+    this._githubCandidate = null;
+    this.downloadedPath = null;
     this.state = {
       status: "idle", // idle | checking | available | not_available | downloading | downloaded | offline | error
       channel: this._loadChannel(),
       currentVersion: this.currentVersion,
       availableVersion: null,
+      releaseUrl: null,
+      downloadUrl: null,
+      assetName: null,
+      assetSize: 0,
+      downloadedPath: null,
       releaseNotes: "",
       progressPct: 0,
       isSigned: this.isSigned,
@@ -89,17 +201,28 @@ class DesktopUpdater extends EventEmitter {
       error: null,
     };
 
-    try {
-      const au = autoUpdaterImpl || require("electron-updater").autoUpdater;
-      this.autoUpdater = au;
+    if (autoUpdaterImpl) {
+      this.autoUpdater = autoUpdaterImpl;
       this.autoUpdater.autoDownload = false;
       this.autoUpdater.autoInstallOnAppQuit = false;
       this.autoUpdater.allowDowngrade = false;
       this.autoUpdater.allowPrerelease = this.state.channel === "beta";
       this.autoUpdater.channel = this.state.channel === "beta" ? "beta" : "latest";
       this._wireEvents();
-    } catch (err) {
-      this.state.error = `Updater unavailable in dev mode: ${err.message}`;
+    } else {
+      try {
+        const au = require("electron-updater").autoUpdater;
+        this.autoUpdater = au;
+        this.autoUpdater.autoDownload = false;
+        this.autoUpdater.autoInstallOnAppQuit = false;
+        this.autoUpdater.allowDowngrade = false;
+        this.autoUpdater.allowPrerelease = this.state.channel === "beta";
+        this.autoUpdater.channel = this.state.channel === "beta" ? "beta" : "latest";
+        this._wireEvents();
+      } catch {
+        // Fallback to direct GitHub Releases API checker (no error state!)
+        this.autoUpdater = null;
+      }
     }
   }
 
@@ -144,8 +267,8 @@ class DesktopUpdater extends EventEmitter {
   _formatError(err) {
     const raw = String(err?.message || err || "Unknown error");
     const firstLine = raw.split(/\r?\n/)[0].trim();
-    if (/ENOTFOUND|EAI_AGAIN|ERR_INTERNET_DISCONNECTED|ETIMEDOUT|net::ERR_/i.test(raw)) {
-      return { status: "offline", message: null };
+    if (/ENOTFOUND|EAI_AGAIN|ECONNRESET|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|ETIMEDOUT|fetch failed|network|net::ERR_/i.test(raw)) {
+      return { status: "offline", message: firstLine.slice(0, 180) || "Network unavailable." };
     }
     if (/\b404\b/i.test(raw) && /latest\.yml|beta\.yml|releases\/download/i.test(raw)) {
       return {
@@ -199,12 +322,68 @@ class DesktopUpdater extends EventEmitter {
     });
   }
 
-  async checkForUpdates() {
-    if (!this.autoUpdater || !this.app?.isPackaged) {
-      this.state.status = "not_available";
-      this.state.error = null;
+  async checkViaGitHubApi() {
+    if (!this._fetchImpl) {
+      this.state.status = "error";
+      this.state.error = "HTTP fetch API unavailable.";
       this._emitState();
-      return { ok: true, devMode: true, state: this.getState() };
+      return { ok: false, error: this.state.error, state: this.getState() };
+    }
+    this.state.status = "checking";
+    this.state.error = null;
+    this._emitState();
+
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+    try {
+      const res = await this._fetchImpl(this.releasesApiUrl, {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": `SkySensor-Desktop/${this.currentVersion}`,
+        },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res || !res.ok) {
+        const status = res?.status || 0;
+        throw new Error(`GitHub Releases API returned HTTP ${status}.`);
+      }
+      const releases = await res.json();
+      const candidate = selectLatestRelease(releases, this.currentVersion, this.state.channel);
+      this._githubCandidate = candidate;
+      if (candidate) {
+        this.state.status = "available";
+        this.state.availableVersion = candidate.version;
+        this.state.releaseUrl = candidate.htmlUrl;
+        this.state.downloadUrl = candidate.downloadUrl;
+        this.state.assetName = candidate.assetName;
+        this.state.assetSize = candidate.assetSize;
+        this.state.releaseNotes = candidate.releaseNotes;
+        this.state.deferred = false;
+        this.state.error = null;
+      } else {
+        this.state.status = "not_available";
+        this.state.availableVersion = null;
+        this.state.releaseUrl = null;
+        this.state.downloadUrl = null;
+        this.state.assetName = null;
+        this.state.assetSize = 0;
+        this.state.releaseNotes = "";
+        this.state.error = null;
+      }
+      this._emitState();
+      return { ok: true, source: "github_api", state: this.getState() };
+    } catch (err) {
+      const parsed = this._applyError(err);
+      this._emitState();
+      return { ok: false, error: parsed.message, state: this.getState() };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async checkForUpdates() {
+    if (!this.autoUpdater) {
+      return this.checkViaGitHubApi();
     }
     const isBeta = this.state.channel === "beta";
     this.autoUpdater.allowPrerelease = isBeta;
@@ -236,8 +415,41 @@ class DesktopUpdater extends EventEmitter {
 
   async downloadUpdate() {
     if (this.busy) return { ok: false, error: `Cannot download update during ${this.busyReason}` };
-    if (!this.autoUpdater || this.state.status !== "available") {
+    if (this.state.status !== "available") {
       return { ok: false, error: "No update available to download." };
+    }
+    if (!this.autoUpdater) {
+      if (!this.state.downloadUrl || !this._fetchImpl) {
+        return { ok: false, error: "No downloadable installer asset found for this release." };
+      }
+      this.state.status = "downloading";
+      this.state.progressPct = 0;
+      this._emitState();
+      try {
+        const res = await this._fetchImpl(this.state.downloadUrl, {
+          headers: { "User-Agent": `SkySensor-Desktop/${this.currentVersion}` },
+        });
+        if (!res || !res.ok) {
+          throw new Error(`Download failed with HTTP ${res?.status || 0}.`);
+        }
+        const buf = Buffer.from(await res.arrayBuffer());
+        const outDir = path.join(this.userDataDir, "updates");
+        fs.mkdirSync(outDir, { recursive: true });
+        const safeName = path.basename(this.state.assetName || `SkySensor-Desktop-${this.state.availableVersion}.exe`);
+        const dest = path.join(outDir, safeName);
+        fs.writeFileSync(dest, buf);
+        this.downloadedPath = dest;
+        this.state.downloadedPath = dest;
+        this.state.progressPct = 100;
+        this.state.status = "downloaded";
+        this.state.error = null;
+        this._emitState();
+        return { ok: true, path: dest, state: this.getState() };
+      } catch (err) {
+        const parsed = this._applyError(err);
+        this._emitState();
+        return { ok: false, error: parsed.message, state: this.getState() };
+      }
     }
     try {
       await this.autoUpdater.downloadUpdate();
@@ -273,8 +485,17 @@ class DesktopUpdater extends EventEmitter {
       this.autoUpdater.quitAndInstall(false, true);
       return { ok: true };
     }
+    if (this.downloadedPath && this.state.status === "downloaded" && fs.existsSync(this.downloadedPath)) {
+      return { ok: true, path: this.downloadedPath, mode: "manual_installer" };
+    }
     return { ok: false, error: "No downloaded update ready to install." };
   }
 }
 
-module.exports = { DesktopUpdater, verifyUpdateArtifact };
+module.exports = {
+  DesktopUpdater,
+  verifyUpdateArtifact,
+  parseSemver,
+  compareSemver,
+  selectLatestRelease,
+};

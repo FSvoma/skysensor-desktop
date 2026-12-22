@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-release/
 dist-release-v2/
+dist-release-v3/
 *.exe
 *.blockmap
 *.log

@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const { DICT, t } = require("../src/core/i18n");
 const { validateBaseUrl, SkyApiClient } = require("../src/core/api_client");
 const { CompanionCredentialStore } = require("../src/core/credentials");
-const { DesktopUpdater, verifyUpdateArtifact } = require("../src/core/updater");
+const { DesktopUpdater, verifyUpdateArtifact, compareSemver, selectLatestRelease } = require("../src/core/updater");
 const { registerDesktopIpc } = require("../src/main/main");
 const { registerCompanionIpc } = require("../src/features/companion");
 const { registerFirmwareIpc } = require("../src/features/firmware");
@@ -138,6 +138,59 @@ assert.strictEqual(blockedInstall.ok, false);
 assert.strictEqual(blockedInstall.code, "HASH_MISMATCH");
 assert.strictEqual(quitCalled, false, "quitAndInstall MUST NOT run on tampered artifact");
 console.log("  Update verification OK (valid accepted; HASH_MISMATCH, INVALID_SIGNATURE, MISSING_SIGNATURE, MISSING_HASH all fail closed)");
+
+console.log("=== 4c. GitHub Releases API Updater (SemVer, Beta/Stable, Network Error) ===");
+assert.strictEqual(compareSemver("v0.1.0-alpha.1", "v0.1.0-alpha.2"), -1);
+assert.strictEqual(compareSemver("0.1.0-alpha.2", "0.1.0-alpha.2"), 0);
+assert.strictEqual(compareSemver("0.1.0-alpha.2", "0.1.0-beta.1"), -1);
+assert.strictEqual(compareSemver("0.1.0-beta.1", "0.1.0"), -1);
+
+const fakeReleases = [
+  { tag_name: "v0.1.0-alpha.2", prerelease: true, draft: false, body: "Alpha 2", html_url: "https://example/a2", assets: [{ name: "SkySensor.Desktop.Setup.0.1.0-alpha.2.exe", size: 100, browser_download_url: "https://example/a2.exe" }] },
+  { tag_name: "v0.1.0-alpha.1", prerelease: true, draft: false, body: "Alpha 1", html_url: "https://example/a1", assets: [] },
+];
+const ghBeta = new DesktopUpdater({
+  app: { isPackaged: true },
+  pkgVersion: "0.1.0-alpha.1",
+  userDataDir: path.join(tmpDir, "upd-gh-beta"),
+  fetchImpl: async () => ({ ok: true, json: async () => fakeReleases }),
+});
+const resBetaAvail = await ghBeta.checkViaGitHubApi();
+assert.strictEqual(resBetaAvail.ok, true);
+assert.strictEqual(resBetaAvail.state.status, "available");
+assert.strictEqual(resBetaAvail.state.availableVersion, "0.1.0-alpha.2");
+
+const ghLatest = new DesktopUpdater({
+  app: { isPackaged: true },
+  pkgVersion: "0.1.0-alpha.2",
+  userDataDir: path.join(tmpDir, "upd-gh-latest"),
+  fetchImpl: async () => ({ ok: true, json: async () => fakeReleases }),
+});
+const resUpToDate = await ghLatest.checkViaGitHubApi();
+assert.strictEqual(resUpToDate.ok, true);
+assert.strictEqual(resUpToDate.state.status, "not_available");
+
+const ghStable = new DesktopUpdater({
+  app: { isPackaged: true },
+  pkgVersion: "0.1.0-alpha.1",
+  userDataDir: path.join(tmpDir, "upd-gh-stable"),
+  fetchImpl: async () => ({ ok: true, json: async () => fakeReleases }),
+});
+ghStable.setChannel("stable");
+const resStable = await ghStable.checkViaGitHubApi();
+assert.strictEqual(resStable.ok, true);
+assert.strictEqual(resStable.state.status, "not_available", "Stable channel must ignore alpha prereleases");
+
+const ghOffline = new DesktopUpdater({
+  app: { isPackaged: true },
+  pkgVersion: "0.1.0-alpha.1",
+  userDataDir: path.join(tmpDir, "upd-gh-offline"),
+  fetchImpl: async () => { throw new Error("fetch failed: ENOTFOUND api.github.com"); },
+});
+const resOffline = await ghOffline.checkViaGitHubApi();
+assert.strictEqual(resOffline.ok, false, "Network error must NOT report ok=true");
+assert.strictEqual(resOffline.state.status, "offline", "Network error must NOT report not_available");
+console.log("  GitHub Releases API updater OK (alpha.1->alpha.2 available, up-to-date, stable ignores alpha, offline error)");
 
 console.log("=== 5. Decoupled IPC Namespaces & Real Ported Engines ===");
 const channels = new Map();
