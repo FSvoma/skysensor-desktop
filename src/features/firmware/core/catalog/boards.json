@@ -1,0 +1,8509 @@
+[
+  {
+    "id": "m5stickc_env2",
+    "name": "M5Stack M5StickC",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stick-c",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 2,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6001"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "HatWire",
+      "sda": 0,
+      "scl": 26
+    },
+    "powerInit": "axp192_m5stickc",
+    "verifiedSensors": [
+      "sht30",
+      "bmp280"
+    ],
+    "verifiedTransports": [
+      "ble",
+      "cloudflare_https",
+      "mqtts",
+      "esp_now"
+    ],
+    "docsUrl": "https://docs.m5stack.com/en/core/m5stickc",
+    "presetName_cs": "M5StickC + ENV II HAT (AXP192)",
+    "presetName_en": "M5StickC + ENV II HAT (AXP192, hardware verified)",
+    "pins": [
+      {
+        "gpio": 0,
+        "label": "G0 (HAT SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 26,
+        "label": "G26 (HAT SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (HAT Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 21,
+        "label": "G21 (AXP192 SDA)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192 PMIC",
+        "note_en": "Internal AXP192 PMIC"
+      },
+      {
+        "gpio": 22,
+        "label": "G22 (AXP192 SCL)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192 PMIC",
+        "note_en": "Internal AXP192 PMIC"
+      }
+    ]
+  },
+  {
+    "id": "m5stickc_plus",
+    "name": "M5Stack M5StickC Plus",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stick-c",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 2,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6001"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "HatWire",
+      "sda": 0,
+      "scl": 26
+    },
+    "powerInit": "axp192_m5stickc",
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/m5stickc_plus",
+    "presetName_cs": "M5StickC Plus (1.14\" LCD, AXP192, buzzer G2)",
+    "presetName_en": "M5StickC Plus (1.14\" LCD, AXP192, buzzer G2)",
+    "pins": [
+      {
+        "gpio": 0,
+        "label": "G0 (HAT SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 26,
+        "label": "G26 (HAT SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (HAT Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 2,
+        "label": "G2 (Buzzer)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Vestavěný bzučák",
+        "note_en": "Built-in passive buzzer"
+      },
+      {
+        "gpio": 21,
+        "label": "G21 (AXP192 SDA)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192 PMIC",
+        "note_en": "Internal AXP192 PMIC"
+      },
+      {
+        "gpio": 22,
+        "label": "G22 (AXP192 SCL)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192 PMIC",
+        "note_en": "Internal AXP192 PMIC"
+      }
+    ]
+  },
+  {
+    "id": "m5stickc_plus2",
+    "name": "M5Stack M5StickC Plus2",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-V3-02",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stick-c",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:55D4"
+    ],
+    "chipSignature": "ESP32-PICO-V3-02",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "HatWire",
+      "sda": 0,
+      "scl": 26
+    },
+    "powerInit": "hold_pin_g4_plus2",
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/M5StickC%20PLUS2",
+    "presetName_cs": "M5StickC Plus2 (8MB Flash, bez AXP192, HOLD G4)",
+    "presetName_en": "M5StickC Plus2 (8MB Flash, no AXP192, HOLD G4)",
+    "pins": [
+      {
+        "gpio": 0,
+        "label": "G0 (HAT SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 26,
+        "label": "G26 (HAT SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "G25 (HAT)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (HAT Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 4,
+        "label": "G4 (POWER HOLD)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Napájecí HOLD pin (HIGH)",
+        "note_en": "Power HOLD pin (must stay HIGH)"
+      }
+    ]
+  },
+  {
+    "id": "m5atom_matrix",
+    "name": "M5Stack ATOM Matrix",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-atom",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 2,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6001"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 26,
+      "scl": 32
+    },
+    "powerInit": null,
+    "verifiedSensors": [
+      "sht30",
+      "bmp280"
+    ],
+    "verifiedTransports": [
+      "esp_now",
+      "ble",
+      "mqtts",
+      "cloudflare_https",
+      "lan_https"
+    ],
+    "docsUrl": "https://docs.m5stack.com/en/core/atom_matrix",
+    "presetName_cs": "ATOM Matrix + ENV II (5×5 LED, MPU6886)",
+    "presetName_en": "ATOM Matrix + ENV II (5x5 LED, MPU6886, hardware verified)",
+    "pins": [
+      {
+        "gpio": 26,
+        "label": "G26 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "G21 (Bottom)",
+        "roles": [
+          "i2c_sda",
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "G25 (Bottom)",
+        "roles": [
+          "i2c_sda",
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "G22 (Bottom)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "G19 (Bottom)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 23,
+        "label": "G23 (Bottom)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Bottom)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "G27 (5×5 RGB Matrix)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Vestavěná RGB matice",
+        "note_en": "Onboard 5x5 RGB matrix"
+      }
+    ]
+  },
+  {
+    "id": "m5atom_lite",
+    "name": "M5Stack ATOM Lite",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-atom",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 2,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6001"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 26,
+      "scl": 32
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/atom_lite",
+    "presetName_cs": "ATOM Lite (kompaktní ESP32-PICO bez IMU)",
+    "presetName_en": "ATOM Lite (compact ESP32-PICO without IMU)",
+    "pins": [
+      {
+        "gpio": 26,
+        "label": "G26 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "G21",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "G25",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "G22",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "G19",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 23,
+        "label": "G23",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "G27 (RGB LED)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Vestavěná SK6812 LED",
+        "note_en": "Onboard SK6812 LED"
+      }
+    ]
+  },
+  {
+    "id": "m5atom_s3",
+    "name": "M5Stack ATOM S3",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-S3FN8",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-atoms3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 1
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/AtomS3",
+    "presetName_cs": "ATOM S3 (ESP32-S3, 0.85\" LCD, Grove G2/G1)",
+    "presetName_en": "ATOM S3 (ESP32-S3, 0.85\" LCD, Grove G2/G1)",
+    "pins": [
+      {
+        "gpio": 2,
+        "label": "G2 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "G1 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "G5",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "G6",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "G7",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "G8",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 38,
+        "label": "G38 (IMU SDA)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní IMU I2C",
+        "note_en": "Internal IMU I2C"
+      },
+      {
+        "gpio": 39,
+        "label": "G39 (IMU SCL)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní IMU I2C",
+        "note_en": "Internal IMU I2C"
+      }
+    ]
+  },
+  {
+    "id": "m5atom_s3_lite",
+    "name": "M5Stack ATOM S3 Lite",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-S3FN8",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-atoms3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 1
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/AtomS3%20Lite",
+    "presetName_cs": "ATOM S3 Lite (ESP32-S3 bez displeje, Grove G2/G1)",
+    "presetName_en": "ATOM S3 Lite (ESP32-S3 without LCD, Grove G2/G1)",
+    "pins": [
+      {
+        "gpio": 2,
+        "label": "G2 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "G1 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "G5",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "G6",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "G7",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "G8",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 38,
+        "label": "G38",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 39,
+        "label": "G39",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 35,
+        "label": "G35 (RGB LED)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Vestavěná RGB LED",
+        "note_en": "Onboard RGB LED"
+      }
+    ]
+  },
+  {
+    "id": "m5stack_core",
+    "name": "M5Stack Basic Core",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-D0WDQ6-V3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-core-esp32",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 16384,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "1A86:55D4"
+    ],
+    "chipSignature": "ESP32",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 21,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/basic_v2.7",
+    "presetName_cs": "M5Stack Basic Core (16MB Flash, 2\" LCD, I2C G21/G22)",
+    "presetName_en": "M5Stack Basic Core (16MB Flash, 2\" LCD, I2C G21/G22)",
+    "pins": [
+      {
+        "gpio": 21,
+        "label": "G21 (Port A SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "G22 (Port A SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "G16 (RX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "G17 (TX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "G2",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "G5",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "G26 (DAC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 35,
+        "label": "G35 (ADC)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (ADC)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "m5stack_core2",
+    "name": "M5Stack Core2",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-D0WDQ6-V3 + 8MB PSRAM",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-core2",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 16384,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "1A86:55D4"
+    ],
+    "chipSignature": "ESP32",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 32,
+      "scl": 33
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/core2",
+    "presetName_cs": "M5Stack Core2 (AXP192, PSRAM, Port A G32/G33)",
+    "presetName_en": "M5Stack Core2 (AXP192, PSRAM, Port A G32/G33)",
+    "pins": [
+      {
+        "gpio": 32,
+        "label": "G32 (Port A SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Port A SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "G13 (RX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "G14 (TX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "G25",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "G26",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 35,
+        "label": "G35 (ADC)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (ADC)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 21,
+        "label": "G21 (Internal I2C)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192/Touch/RTC",
+        "note_en": "Internal AXP192/Touch/RTC"
+      },
+      {
+        "gpio": 22,
+        "label": "G22 (Internal I2C)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP192/Touch/RTC",
+        "note_en": "Internal AXP192/Touch/RTC"
+      }
+    ]
+  },
+  {
+    "id": "m5stack_cores3",
+    "name": "M5Stack CoreS3",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-S3 + 8MB PSRAM",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-cores3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 16384,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 1
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/CoreS3",
+    "presetName_cs": "M5Stack CoreS3 (ESP32-S3, AXP2101, Port A G2/G1)",
+    "presetName_en": "M5Stack CoreS3 (ESP32-S3, AXP2101, Port A G2/G1)",
+    "pins": [
+      {
+        "gpio": 2,
+        "label": "G2 (Port A SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "G1 (Port A SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "G8 (Port B)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "G9 (Port B)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "G17 (Port C TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "G18 (Port C RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "G11 (Internal I2C)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP2101/AW9523",
+        "note_en": "Internal AXP2101/AW9523"
+      },
+      {
+        "gpio": 12,
+        "label": "G12 (Internal I2C)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní AXP2101/AW9523",
+        "note_en": "Internal AXP2101/AW9523"
+      }
+    ]
+  },
+  {
+    "id": "m5stack_stamp_pico",
+    "name": "M5Stack Stamp Pico",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "pico32",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6001"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 32,
+      "scl": 33
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/stamp_pico",
+    "presetName_cs": "M5Stamp Pico (miniaturní ESP32-PICO, bez USB převodníku)",
+    "presetName_en": "M5Stamp Pico (tiny ESP32-PICO, external UART programmer)",
+    "pins": [
+      {
+        "gpio": 32,
+        "label": "G32 (Grove SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "G33 (Grove SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "G18",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "G19",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "G21",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "G22",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "G25",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "G26",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 36,
+        "label": "G36 (ADC)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "m5stack_stamp_c3",
+    "name": "M5Stack Stamp C3",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-C3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp32-c3-devkitm-1",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 5,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:55D4"
+    ],
+    "chipSignature": "ESP32-C3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 8,
+      "scl": 9
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/stamp_c3",
+    "presetName_cs": "M5Stamp C3 (RISC-V ESP32-C3, BLE 5)",
+    "presetName_en": "M5Stamp C3 (RISC-V ESP32-C3, BLE 5)",
+    "pins": [
+      {
+        "gpio": 8,
+        "label": "GPIO8 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 9,
+        "label": "GPIO9 (SCL/Boot)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC1/Boot)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 3,
+        "label": "GPIO3 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC1/SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (SS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (RX)",
+        "roles": [
+          "digital",
+          "uart_rx"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "GPIO21 (TX)",
+        "roles": [
+          "digital",
+          "uart_tx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m5stack_stamp_s3",
+    "name": "M5Stack Stamp S3",
+    "manufacturer": "M5Stack",
+    "family": "esp32",
+    "mcu": "ESP32-S3FN8",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "m5stack-stamps3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 10,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 8,
+      "scl": 9
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.m5stack.com/en/core/StampS3",
+    "presetName_cs": "M5Stamp S3 (ESP32-S3, 23 GPIO, 8MB Flash)",
+    "presetName_en": "M5Stamp S3 (ESP32-S3, 23 GPIO, 8MB Flash)",
+    "pins": [
+      {
+        "gpio": 8,
+        "label": "GPIO8 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GPIO9 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GPIO10 (CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GPIO11 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (RX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (USB D-)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D-",
+        "note_en": "Native USB D-"
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (USB D+)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D+",
+        "note_en": "Native USB D+"
+      }
+    ]
+  },
+  {
+    "id": "esp32_devkit_v1",
+    "name": "ESP32 DevKit v1 (WROOM-32)",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-D0WDQ6 (WROOM-32)",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp32dev",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 15,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "1A86:7523"
+    ],
+    "chipSignature": "ESP32",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 21,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html",
+    "presetName_cs": "ESP32 WROOM-32 DevKit (univerzální 30/38-pin)",
+    "presetName_en": "ESP32 WROOM-32 DevKit (universal 30/38-pin)",
+    "pins": [
+      {
+        "gpio": 21,
+        "label": "GPIO21 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "GPIO22 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (SS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GPIO14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GPIO16 (RX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 23,
+        "label": "GPIO23 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "GPIO25 (DAC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GPIO26 (DAC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GPIO27",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "GPIO32 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "GPIO33 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 34,
+        "label": "GPIO34 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 35,
+        "label": "GPIO35 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 36,
+        "label": "GPIO36 (VP Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 39,
+        "label": "GPIO39 (VN Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (Boot/LED)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (Flash)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní SPI Flash",
+        "note_en": "Internal SPI Flash"
+      }
+    ]
+  },
+  {
+    "id": "esp32_wrover_kit",
+    "name": "ESP32-WROVER-KIT (PSRAM)",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-WROVER (4/8MB PSRAM)",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp-wrover-kit",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 12,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0403:6010"
+    ],
+    "chipSignature": "ESP32",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 21,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-wrover-kit.html",
+    "presetName_cs": "ESP32-WROVER s PSRAM (GPIO16/17 rezervovány pro PSRAM!)",
+    "presetName_en": "ESP32-WROVER with PSRAM (GPIO16/17 reserved for PSRAM!)",
+    "pins": [
+      {
+        "gpio": 21,
+        "label": "GPIO21 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "GPIO22 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (SS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GPIO14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GPIO16 (RX2)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Rezervováno pro PSRAM",
+        "note_en": "Reserved for PSRAM"
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX2)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Rezervováno pro PSRAM",
+        "note_en": "Reserved for PSRAM"
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 23,
+        "label": "GPIO23 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "GPIO25 (DAC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GPIO26 (DAC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GPIO27",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "GPIO32 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "GPIO33 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 34,
+        "label": "GPIO34 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 35,
+        "label": "GPIO35 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 36,
+        "label": "GPIO36 (VP Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 39,
+        "label": "GPIO39 (VN Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (Boot/LED)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (Flash)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní SPI Flash",
+        "note_en": "Internal SPI Flash"
+      }
+    ]
+  },
+  {
+    "id": "esp32_pico_kit",
+    "name": "ESP32-PICO-KIT",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-D4",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "pico32",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 12,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP32-PICO-D4",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 21,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-pico-kit.html",
+    "presetName_cs": "ESP32-PICO-KIT (integrovaný SiP modul)",
+    "presetName_en": "ESP32-PICO-KIT (integrated SiP module)",
+    "pins": [
+      {
+        "gpio": 21,
+        "label": "GPIO21 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "GPIO22 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (SS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GPIO14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GPIO16 (RX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 23,
+        "label": "GPIO23 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "GPIO25 (DAC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GPIO26 (DAC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GPIO27",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "GPIO32 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "GPIO33 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 34,
+        "label": "GPIO34 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 35,
+        "label": "GPIO35 (ADC1 Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 36,
+        "label": "GPIO36 (VP Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 39,
+        "label": "GPIO39 (VN Input)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (Boot/LED)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (Flash)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní SPI Flash",
+        "note_en": "Internal SPI Flash"
+      }
+    ]
+  },
+  {
+    "id": "esp32_c3_devkitm",
+    "name": "ESP32-C3-DevKitM-1 (RISC-V)",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-C3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp32-c3-devkitm-1",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-C3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 8,
+      "scl": 9
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitm-1.html",
+    "presetName_cs": "ESP32-C3 RISC-V (nízká spotřeba, Wi-Fi + BLE 5)",
+    "presetName_en": "ESP32-C3 RISC-V (low power, Wi-Fi + BLE 5)",
+    "pins": [
+      {
+        "gpio": 8,
+        "label": "GPIO8 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 9,
+        "label": "GPIO9 (SCL/Boot)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC1/Boot)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 3,
+        "label": "GPIO3 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC1/SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (SS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (RX)",
+        "roles": [
+          "digital",
+          "uart_rx"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "GPIO21 (TX)",
+        "roles": [
+          "digital",
+          "uart_tx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esp32_c6_devkitc",
+    "name": "ESP32-C6-DevKitC-1 (Wi-Fi 6 / Zigbee)",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-C6",
+    "pioPlatform": "https://github.com/pioarduino/platform-espressif32/releases/download/53.03.11/platform-espressif32.zip",
+    "pioBoard": "esp32-c6-devkitc-1",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 8192,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 7,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001",
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP32-C6",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 6,
+      "scl": 7
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/hw-reference/esp32c6/user-guide-devkitc-1.html",
+    "presetName_cs": "ESP32-C6 (Wi-Fi 6, BLE 5, 802.15.4 — vyžaduje Arduino 3.x / pioarduino)",
+    "presetName_en": "ESP32-C6 (Wi-Fi 6, BLE 5, 802.15.4 — requires Arduino 3.x / pioarduino)",
+    "pins": [
+      {
+        "gpio": 6,
+        "label": "GPIO6 (SDA/ADC)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GPIO3 (ADC3)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC4)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (ADC5)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esp32_s2_saola",
+    "name": "ESP32-S2-Saola-1 (bez BLE)",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-S2",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp32-s2-saola-1",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 18,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "303A:0002"
+    ],
+    "chipSignature": "ESP32-S2",
+    "capabilities": [
+      "wifi_24g",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 8,
+      "scl": 9
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-saola-1-v1.2.html",
+    "presetName_cs": "ESP32-S2 (Wi-Fi + USB OTG, BEZ Bluetooth/BLE!)",
+    "presetName_en": "ESP32-S2 (Wi-Fi + USB OTG, NO Bluetooth/BLE!)",
+    "pins": [
+      {
+        "gpio": 8,
+        "label": "GPIO8 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GPIO9 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GPIO10 (CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GPIO11 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (RX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (USB D-)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D-",
+        "note_en": "Native USB D-"
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (USB D+)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D+",
+        "note_en": "Native USB D+"
+      }
+    ]
+  },
+  {
+    "id": "esp32_s3_devkit",
+    "name": "ESP32-S3-DevKitC-1",
+    "manufacturer": "Espressif",
+    "family": "esp32",
+    "mcu": "ESP32-S3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "esp32-s3-devkitc-1",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 20,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001",
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 8,
+      "scl": 9
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html",
+    "presetName_cs": "ESP32-S3 DevKitC-1 (Dual Core, 512KB RAM, 8MB Flash)",
+    "presetName_en": "ESP32-S3 DevKitC-1 (Dual Core, 512KB RAM, 8MB Flash)",
+    "pins": [
+      {
+        "gpio": 8,
+        "label": "GPIO8 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GPIO9 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_sda"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm",
+          "i2c_scl"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GPIO10 (CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GPIO11 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (TX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (RX1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GPIO0 (Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19 (USB D-)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D-",
+        "note_en": "Native USB D-"
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (USB D+)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Nativní USB D+",
+        "note_en": "Native USB D+"
+      }
+    ]
+  },
+  {
+    "id": "esp8266_d1_mini",
+    "name": "Wemos D1 Mini (ESP8266)",
+    "manufacturer": "Wemos / Espressif",
+    "family": "esp8266",
+    "mcu": "ESP8266EX",
+    "pioPlatform": "espressif8266@4.2.1",
+    "pioBoard": "d1_mini",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 80,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 1,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:7523",
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP8266EX",
+    "capabilities": [
+      "wifi_24g",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [
+      "dht11"
+    ],
+    "verifiedTransports": [
+      "mqtts",
+      "cloudflare_https",
+      "esp_now"
+    ],
+    "docsUrl": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+    "presetName_cs": "Wemos D1 Mini + DHT11 (MQTTS)",
+    "presetName_en": "Wemos D1 Mini + DHT11 (MQTTS hardware verified)",
+    "pins": [
+      {
+        "gpio": 5,
+        "label": "D1 (GPIO5 / SCL)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_scl",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D2 (GPIO4 / SDA)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_sda",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "D5 (GPIO14 / SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D6 (GPIO12 / MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D7 (GPIO13 / MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "D8 (GPIO15 / CS)",
+        "roles": [
+          "digital",
+          "spi_cs",
+          "uart_tx"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "D4 (GPIO2 / LED)",
+        "roles": [
+          "digital",
+          "onewire"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 0,
+        "label": "D3 (GPIO0 / Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 16,
+        "label": "D0 (GPIO16 / Wake)",
+        "roles": [
+          "digital"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A0 (ADC0 0–3.3V)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "esp8266_nodemcu",
+    "name": "NodeMCU v2 (ESP-12E)",
+    "manufacturer": "NodeMCU / Espressif",
+    "family": "esp8266",
+    "mcu": "ESP8266EX",
+    "pioPlatform": "espressif8266@4.2.1",
+    "pioBoard": "nodemcuv2",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 80,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 1,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "1A86:7523"
+    ],
+    "chipSignature": "ESP8266EX",
+    "capabilities": [
+      "wifi_24g",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://nodemcu.readthedocs.io/en/release/",
+    "presetName_cs": "NodeMCU v2 Amica (CP2102, 4MB Flash)",
+    "presetName_en": "NodeMCU v2 Amica (CP2102, 4MB Flash)",
+    "pins": [
+      {
+        "gpio": 5,
+        "label": "D1 (GPIO5 / SCL)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_scl",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D2 (GPIO4 / SDA)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_sda",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "D5 (GPIO14 / SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D6 (GPIO12 / MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D7 (GPIO13 / MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "D8 (GPIO15 / CS)",
+        "roles": [
+          "digital",
+          "spi_cs",
+          "uart_tx"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "D4 (GPIO2 / LED)",
+        "roles": [
+          "digital",
+          "onewire"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 0,
+        "label": "D3 (GPIO0 / Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 16,
+        "label": "D0 (GPIO16 / Wake)",
+        "roles": [
+          "digital"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A0 (ADC0 0–3.3V)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "esp8266_esp12e",
+    "name": "ESP-12E / ESP-12F Bare Module",
+    "manufacturer": "Ai-Thinker / Espressif",
+    "family": "esp8266",
+    "mcu": "ESP8266EX",
+    "pioPlatform": "espressif8266@4.2.1",
+    "pioBoard": "esp12e",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 80,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 1,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:7523"
+    ],
+    "chipSignature": "ESP8266EX",
+    "capabilities": [
+      "wifi_24g",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.ai-thinker.com/en/esp8266",
+    "presetName_cs": "ESP-12E/F samostatný modul (ADC 0–1V bez děliče!)",
+    "presetName_en": "ESP-12E/F bare module (ADC 0-1V without divider!)",
+    "pins": [
+      {
+        "gpio": 5,
+        "label": "D1 (GPIO5 / SCL)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_scl",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D2 (GPIO4 / SDA)",
+        "roles": [
+          "digital",
+          "onewire",
+          "i2c_sda",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "D5 (GPIO14 / SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D6 (GPIO12 / MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D7 (GPIO13 / MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "D8 (GPIO15 / CS)",
+        "roles": [
+          "digital",
+          "spi_cs",
+          "uart_tx"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "D4 (GPIO2 / LED)",
+        "roles": [
+          "digital",
+          "onewire"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 0,
+        "label": "D3 (GPIO0 / Boot)",
+        "roles": [
+          "digital"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 16,
+        "label": "D0 (GPIO16 / Wake)",
+        "roles": [
+          "digital"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A0 (ADC0 0–3.3V)",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "esp8266_esp01",
+    "name": "ESP-01 / ESP-01S (1MB Flash)",
+    "manufacturer": "Ai-Thinker / Espressif",
+    "family": "esp8266",
+    "mcu": "ESP8266EX",
+    "pioPlatform": "espressif8266@4.2.1",
+    "pioBoard": "esp01_1m",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 80,
+    "flashKb": 1024,
+    "i2cBuses": 1,
+    "spiBuses": 0,
+    "uartCount": 1,
+    "adcChannels": 0,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:7523"
+    ],
+    "chipSignature": "ESP8266EX",
+    "capabilities": [
+      "wifi_24g",
+      "esp_now",
+      "i2c",
+      "uart",
+      "digital",
+      "onewire"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 0,
+      "scl": 2
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.ai-thinker.com/en/esp8266",
+    "presetName_cs": "ESP-01S (jen GPIO0 + GPIO2, BEZ ADC, 1MB Flash)",
+    "presetName_en": "ESP-01S (GPIO0 + GPIO2 only, NO ADC, 1MB Flash)",
+    "pins": [
+      {
+        "gpio": 0,
+        "label": "GPIO0 (SDA/Boot)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (SCL/Boot)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire"
+        ],
+        "strapping": true
+      }
+    ]
+  },
+  {
+    "id": "rpi_pico",
+    "name": "Raspberry Pi Pico (RP2040)",
+    "manufacturer": "Raspberry Pi",
+    "family": "rp2040",
+    "mcu": "RP2040",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "rpipico",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 264,
+    "flashKb": 2048,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2E8A:000A"
+    ],
+    "chipSignature": "RP2040",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "presetName_cs": "RPi Pico (bez Wi-Fi/BLE — USB-UART nebo externí rádio)",
+    "presetName_en": "RPi Pico (no Wi-Fi/BLE — USB-UART or external radio)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "GP4 (I2C0 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GP5 (I2C0 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GP0 (UART0 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GP1 (UART0 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GP2 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GP3 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GP6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GP7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "GP8 (UART1 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GP9 (UART1 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GP10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GP11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GP14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GP15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GP16 (SPI0 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GP17 (SPI0 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GP18 (SPI0 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GP19 (SPI0 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GP26 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GP27 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "GP28 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rpi_pico_w",
+    "name": "Raspberry Pi Pico W (Wi-Fi + BLE)",
+    "manufacturer": "Raspberry Pi",
+    "family": "rp2040",
+    "mcu": "RP2040 + CYW43439",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "rpipicow",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 264,
+    "flashKb": 2048,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2E8A:000A"
+    ],
+    "chipSignature": "RP2040",
+    "capabilities": [
+      "wifi_24g",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "presetName_cs": "RPi Pico W (CYW43439 Wi-Fi 2.4 GHz, earlephilhower core)",
+    "presetName_en": "RPi Pico W (CYW43439 2.4 GHz Wi-Fi, earlephilhower core)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "GP4 (I2C0 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GP5 (I2C0 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GP0 (UART0 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GP1 (UART0 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GP2 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GP3 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GP6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GP7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "GP8 (UART1 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GP9 (UART1 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GP10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GP11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GP14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GP15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GP16 (SPI0 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GP17 (SPI0 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GP18 (SPI0 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GP19 (SPI0 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GP26 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GP27 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "GP28 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rpi_pico_2",
+    "name": "Raspberry Pi Pico 2 (RP2350)",
+    "manufacturer": "Raspberry Pi",
+    "family": "rp2040",
+    "mcu": "RP2350",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "rpipico2",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 520,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2E8A:000F"
+    ],
+    "chipSignature": "RP2350",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "presetName_cs": "RPi Pico 2 (RP2350 520KB RAM, bez Wi-Fi)",
+    "presetName_en": "RPi Pico 2 (RP2350 520KB RAM, no Wi-Fi)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "GP4 (I2C0 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GP5 (I2C0 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GP0 (UART0 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GP1 (UART0 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GP2 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GP3 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GP6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GP7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "GP8 (UART1 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GP9 (UART1 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GP10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GP11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GP14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GP15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GP16 (SPI0 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GP17 (SPI0 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GP18 (SPI0 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GP19 (SPI0 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GP26 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GP27 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "GP28 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rpi_pico_2_w",
+    "name": "Raspberry Pi Pico 2 W (RP2350 + Wi-Fi)",
+    "manufacturer": "Raspberry Pi",
+    "family": "rp2040",
+    "mcu": "RP2350 + CYW43439",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "rpipico2w",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 520,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 3,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2E8A:000F"
+    ],
+    "chipSignature": "RP2350",
+    "capabilities": [
+      "wifi_24g",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "presetName_cs": "RPi Pico 2 W (RP2350 + CYW43439 Wi-Fi)",
+    "presetName_en": "RPi Pico 2 W (RP2350 + CYW43439 Wi-Fi)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "GP4 (I2C0 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GP5 (I2C0 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GP0 (UART0 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GP1 (UART0 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GP2 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GP3 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GP6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GP7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "GP8 (UART1 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GP9 (UART1 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GP10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GP11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GP14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GP15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GP16 (SPI0 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GP17 (SPI0 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GP18 (SPI0 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GP19 (SPI0 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GP26 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GP27 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "GP28 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arduino_uno",
+    "name": "Arduino Uno R3",
+    "manufacturer": "Arduino",
+    "family": "avr",
+    "mcu": "ATmega328P",
+    "pioPlatform": "atmelavr@5.1.0",
+    "pioBoard": "uno",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 2,
+    "flashKb": 32,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:0043",
+      "1A86:7523"
+    ],
+    "chipSignature": "ATmega328P",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 18,
+      "scl": 19
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/uno-rev3/",
+    "presetName_cs": "Arduino Uno R3 (5V logika, 2KB RAM — vyžaduje level shifter pro 3.3V senzory)",
+    "presetName_en": "Arduino Uno R3 (5V logic, 2KB RAM — needs level shifter for 3.3V sensors)",
+    "pins": [
+      {
+        "gpio": 18,
+        "label": "A4 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "A5 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (INT0)",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (INT1/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (SS/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 (MOSI/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (SCK/LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (USB RX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (USB TX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      }
+    ]
+  },
+  {
+    "id": "arduino_nano",
+    "name": "Arduino Nano (ATmega328P)",
+    "manufacturer": "Arduino",
+    "family": "avr",
+    "mcu": "ATmega328P",
+    "pioPlatform": "atmelavr@5.1.0",
+    "pioBoard": "nanoatmega328",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 2,
+    "flashKb": 32,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 8,
+    "uploadSpeed": 57600,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "1A86:7523",
+      "0403:6001"
+    ],
+    "chipSignature": "ATmega328P",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 18,
+      "scl": 19
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/nano/",
+    "presetName_cs": "Arduino Nano (5V logika, 2KB RAM, USB-UART)",
+    "presetName_en": "Arduino Nano (5V logic, 2KB RAM, USB-UART)",
+    "pins": [
+      {
+        "gpio": 18,
+        "label": "A4 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "A5 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (INT0)",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (INT1/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (SS/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 (MOSI/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (SCK/LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (USB RX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (USB TX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      }
+    ]
+  },
+  {
+    "id": "arduino_mega2560",
+    "name": "Arduino Mega 2560",
+    "manufacturer": "Arduino",
+    "family": "avr",
+    "mcu": "ATmega2560",
+    "pioPlatform": "atmelavr@5.1.0",
+    "pioBoard": "megaatmega2560",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 8,
+    "flashKb": 256,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 4,
+    "adcChannels": 16,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:0042",
+      "1A86:7523"
+    ],
+    "chipSignature": "ATmega2560",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 20,
+      "scl": 21
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/mega-2560/",
+    "presetName_cs": "Arduino Mega 2560 (5V, 8KB RAM, 4× hardwarový UART)",
+    "presetName_en": "Arduino Mega 2560 (5V, 8KB RAM, 4x hardware UART)",
+    "pins": [
+      {
+        "gpio": 20,
+        "label": "D20 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "D21 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (PWM/INT)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (PWM/INT)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "D14 (TX3)",
+        "roles": [
+          "digital",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "D15 (RX3)",
+        "roles": [
+          "digital",
+          "uart_rx"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "D16 (TX2)",
+        "roles": [
+          "digital",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "D17 (RX2)",
+        "roles": [
+          "digital",
+          "uart_rx"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "D18 (TX1)",
+        "roles": [
+          "digital",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "D19 (RX1)",
+        "roles": [
+          "digital",
+          "uart_rx"
+        ]
+      },
+      {
+        "gpio": 54,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital"
+        ]
+      },
+      {
+        "gpio": 55,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital"
+        ]
+      },
+      {
+        "gpio": 56,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arduino_micro",
+    "name": "Arduino Micro (ATmega32U4)",
+    "manufacturer": "Arduino",
+    "family": "avr",
+    "mcu": "ATmega32U4",
+    "pioPlatform": "atmelavr@5.1.0",
+    "pioBoard": "micro",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 2.5,
+    "flashKb": 32,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 12,
+    "uploadSpeed": 57600,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:8037"
+    ],
+    "chipSignature": "ATmega32U4",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 3
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/micro/",
+    "presetName_cs": "Arduino Micro (5V, nativní USB, I2C na D2/D3)",
+    "presetName_en": "Arduino Micro (5V, native USB, I2C on D2/D3)",
+    "pins": [
+      {
+        "gpio": 2,
+        "label": "D2 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (SCL/PWM)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (ADC/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (ADC/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (ADC/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arduino_leonardo",
+    "name": "Arduino Leonardo (ATmega32U4)",
+    "manufacturer": "Arduino",
+    "family": "avr",
+    "mcu": "ATmega32U4",
+    "pioPlatform": "atmelavr@5.1.0",
+    "pioBoard": "leonardo",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 2.5,
+    "flashKb": 32,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 12,
+    "uploadSpeed": 57600,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:8036"
+    ],
+    "chipSignature": "ATmega32U4",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 3
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/leonardo/",
+    "presetName_cs": "Arduino Leonardo (5V, ATmega32U4, I2C na D2/D3)",
+    "presetName_en": "Arduino Leonardo (5V, ATmega32U4, I2C on D2/D3)",
+    "pins": [
+      {
+        "gpio": 2,
+        "label": "D2 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (SCL/PWM)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arduino_nano_esp32",
+    "name": "Arduino Nano ESP32 (ESP32-S3)",
+    "manufacturer": "Arduino",
+    "family": "esp32",
+    "mcu": "ESP32-S3 (u-blox NORA-W106)",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "arduino_nano_esp32",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 16384,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 8,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:0070"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 11,
+      "scl": 12
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/nano-esp32/",
+    "presetName_cs": "Arduino Nano ESP32 (3.3V, ESP32-S3, 16MB Flash + 8MB PSRAM)",
+    "presetName_en": "Arduino Nano ESP32 (3.3V, ESP32-S3, 16MB Flash + 8MB PSRAM)",
+    "pins": [
+      {
+        "gpio": 11,
+        "label": "A4 / GPIO11 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "A5 / GPIO12 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D2 / GPIO5",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D3 / GPIO6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D4 / GPIO7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D5 / GPIO8",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D6 / GPIO9",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D7 / GPIO10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "A0 / GPIO1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "A1 / GPIO2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "A2 / GPIO3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "A3 / GPIO4",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arduino_uno_r4_minima",
+    "name": "Arduino Uno R4 Minima (RA4M1)",
+    "manufacturer": "Arduino",
+    "family": "renesas",
+    "mcu": "Renesas RA4M1 (Cortex-M4)",
+    "pioPlatform": "renesas-ra",
+    "pioBoard": "uno_r4_minima",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 32,
+    "flashKb": 256,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:0069"
+    ],
+    "chipSignature": "RA4M1",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 18,
+      "scl": 19
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/uno-r4-minima/",
+    "presetName_cs": "Arduino Uno R4 Minima (32-bit ARM, 5V logika, bez Wi-Fi)",
+    "presetName_en": "Arduino Uno R4 Minima (32-bit ARM, 5V logic, no Wi-Fi)",
+    "pins": [
+      {
+        "gpio": 18,
+        "label": "A4 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "A5 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (INT0)",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (INT1/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (SS/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 (MOSI/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (SCK/LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (USB RX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (USB TX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      }
+    ]
+  },
+  {
+    "id": "arduino_uno_r4_wifi",
+    "name": "Arduino Uno R4 WiFi (RA4M1 + ESP32-S3)",
+    "manufacturer": "Arduino",
+    "family": "renesas",
+    "mcu": "Renesas RA4M1 + ESP32-S3",
+    "pioPlatform": "renesas-ra",
+    "pioBoard": "uno_r4_wifi",
+    "partitions": null,
+    "logicVoltage": 5,
+    "ramKb": 32,
+    "flashKb": 256,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2341:1002"
+    ],
+    "chipSignature": "RA4M1",
+    "capabilities": [
+      "wifi_24g",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 18,
+      "scl": 19
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+    "presetName_cs": "Arduino Uno R4 WiFi (5V logika, Qwiic 3.3V I2C, Wi-Fi)",
+    "presetName_en": "Arduino Uno R4 WiFi (5V logic, Qwiic 3.3V I2C, Wi-Fi)",
+    "pins": [
+      {
+        "gpio": 18,
+        "label": "A4 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "A5 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (INT0)",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (INT1/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (SS/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 (MOSI/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (SCK/LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (USB RX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (USB TX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      }
+    ]
+  },
+  {
+    "id": "xiao_esp32c3",
+    "name": "Seeed Studio XIAO ESP32C3",
+    "manufacturer": "Seeed Studio",
+    "family": "esp32",
+    "mcu": "ESP32-C3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "seeed_xiao_esp32c3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-C3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 6,
+      "scl": 7
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+    "presetName_cs": "XIAO ESP32C3 (miniaturní, nabíječka LiPo, Wi-Fi + BLE 5)",
+    "presetName_en": "XIAO ESP32C3 (thumb-sized, LiPo charger, Wi-Fi + BLE 5)",
+    "pins": [
+      {
+        "gpio": 6,
+        "label": "D4 / GPIO6 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D5 / GPIO7 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D0 / GPIO2 (A0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D1 / GPIO3 (A1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D2 / GPIO4 (A2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D3 / GPIO5 (A3)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "D6 / GPIO21 (TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 20,
+        "label": "D7 / GPIO20 (RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8 / GPIO8 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 9,
+        "label": "D9 / GPIO9 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ],
+        "strapping": true
+      },
+      {
+        "gpio": 10,
+        "label": "D10 / GPIO10 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiao_esp32s3",
+    "name": "Seeed Studio XIAO ESP32S3",
+    "manufacturer": "Seeed Studio",
+    "family": "esp32",
+    "mcu": "ESP32-S3 + 8MB PSRAM",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "seeed_xiao_esp32s3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 8192,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 9,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 5,
+      "scl": 6
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+    "presetName_cs": "XIAO ESP32S3 (8MB Flash + 8MB PSRAM, LiPo)",
+    "presetName_en": "XIAO ESP32S3 (8MB Flash + 8MB PSRAM, LiPo)",
+    "pins": [
+      {
+        "gpio": 5,
+        "label": "D4 / GPIO5 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D5 / GPIO6 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "D0 / GPIO1 (A0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D1 / GPIO2 (A1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D2 / GPIO3 (A2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D3 / GPIO4 (A3)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 43,
+        "label": "D6 / GPIO43 (TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 44,
+        "label": "D7 / GPIO44 (RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D8 / GPIO7 (SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D9 / GPIO8 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D10 / GPIO9 (MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiao_rp2040",
+    "name": "Seeed Studio XIAO RP2040",
+    "manufacturer": "Seeed Studio",
+    "family": "rp2040",
+    "mcu": "RP2040",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "seeed_xiao_rp2040",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 264,
+    "flashKb": 2048,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2886:0042"
+    ],
+    "chipSignature": "RP2040",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 6,
+      "scl": 7
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://wiki.seeedstudio.com/XIAO-RP2040/",
+    "presetName_cs": "XIAO RP2040 (miniaturní RP2040, USB-UART)",
+    "presetName_en": "XIAO RP2040 (thumb-sized RP2040, USB-UART)",
+    "pins": [
+      {
+        "gpio": 6,
+        "label": "D4 / GP6 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D5 / GP7 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "D0 / GP26 (A0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "D1 / GP27 (A1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "D2 / GP28 (A2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 29,
+        "label": "D3 / GP29 (A3)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D6 / GP0 (TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "D7 / GP1 (RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiao_samd21",
+    "name": "Seeed Studio XIAO SAMD21",
+    "manufacturer": "Seeed Studio",
+    "family": "samd",
+    "mcu": "SAMD21G18A (Cortex-M0+)",
+    "pioPlatform": "atmelsam",
+    "pioBoard": "seeed_xiao",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 32,
+    "flashKb": 256,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 11,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "2886:802F"
+    ],
+    "chipSignature": "SAMD21",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 4,
+      "scl": 5
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://wiki.seeedstudio.com/Seeeduino-XIAO/",
+    "presetName_cs": "XIAO SAMD21 (Cortex-M0+, 32KB RAM, USB-UART)",
+    "presetName_en": "XIAO SAMD21 (Cortex-M0+, 32KB RAM, USB-UART)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "D4 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (A0/DAC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (A1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (A2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (A3)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7 (RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feather_esp32_v2",
+    "name": "Adafruit Feather ESP32 V2",
+    "manufacturer": "Adafruit",
+    "family": "esp32",
+    "mcu": "ESP32-PICO-V3-02 (8MB Flash, 2MB PSRAM)",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "adafruit_feather_esp32_v2",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 8,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP32-PICO-V3-02",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 22,
+      "scl": 20
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://learn.adafruit.com/adafruit-esp32-feather-v2",
+    "presetName_cs": "Feather ESP32 V2 (STEMMA QT I2C G22/G20, LiPo, 8MB Flash)",
+    "presetName_en": "Feather ESP32 V2 (STEMMA QT I2C G22/G20, LiPo, 8MB Flash)",
+    "pins": [
+      {
+        "gpio": 22,
+        "label": "GPIO22 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13 (LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GPIO27",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "GPIO33",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GPIO15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "GPIO32",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GPIO14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "A0 / GPIO26",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "A1 / GPIO25",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 34,
+        "label": "A2 / GPIO34",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      },
+      {
+        "gpio": 39,
+        "label": "A3 / GPIO39",
+        "roles": [
+          "analog"
+        ],
+        "inputOnly": true
+      }
+    ]
+  },
+  {
+    "id": "feather_esp32s3",
+    "name": "Adafruit Feather ESP32-S3",
+    "manufacturer": "Adafruit",
+    "family": "esp32",
+    "mcu": "ESP32-S3",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "adafruit_feather_esp32s3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 10,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "239A:8114"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 3,
+      "scl": 4
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://learn.adafruit.com/adafruit-esp32-s3-feather",
+    "presetName_cs": "Feather ESP32-S3 (STEMMA QT G3/G4, LiPo monitor)",
+    "presetName_en": "Feather ESP32-S3 (STEMMA QT G3/G4, LiPo monitor)",
+    "pins": [
+      {
+        "gpio": 3,
+        "label": "GPIO3 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 / GPIO5",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 / GPIO6",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 / GPIO9",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 / GPIO10",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 / GPIO11",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 / GPIO12",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 / GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feather_rp2040",
+    "name": "Adafruit Feather RP2040",
+    "manufacturer": "Adafruit",
+    "family": "rp2040",
+    "mcu": "RP2040",
+    "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+    "pioBoard": "adafruit_feather",
+    "pioExtra": "board_build.core = earlephilhower",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 264,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "239A:80F1"
+    ],
+    "chipSignature": "RP2040",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 2,
+      "scl": 3
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://learn.adafruit.com/adafruit-feather-rp2040-pico",
+    "presetName_cs": "Feather RP2040 (8MB Flash, STEMMA QT, USB-UART)",
+    "presetName_en": "Feather RP2040 (8MB Flash, STEMMA QT, USB-UART)",
+    "pins": [
+      {
+        "gpio": 4,
+        "label": "GP4 (I2C0 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GP5 (I2C0 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "GP0 (UART0 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GP1 (UART0 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GP2 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GP3 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GP6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GP7",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "GP8 (UART1 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "GP9 (UART1 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GP10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GP11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GP14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "GP15",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GP16 (SPI0 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GP17 (SPI0 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GP18 (SPI0 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GP19 (SPI0 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "GP26 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "GP27 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 28,
+        "label": "GP28 (ADC2)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feather_m0_rfm95",
+    "name": "Adafruit Feather M0 LoRa (RFM95)",
+    "manufacturer": "Adafruit",
+    "family": "samd",
+    "mcu": "SAMD21G18A + RFM95 LoRa",
+    "pioPlatform": "atmelsam",
+    "pioBoard": "adafruit_feather_m0",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 32,
+    "flashKb": 256,
+    "i2cBuses": 1,
+    "spiBuses": 1,
+    "uartCount": 1,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "239A:800B"
+    ],
+    "chipSignature": "SAMD21",
+    "capabilities": [
+      "lora_radio",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 20,
+      "scl": 21
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://learn.adafruit.com/adafruit-feather-m0-radio-with-lora-radio-module",
+    "presetName_cs": "Feather M0 RFM95 (vestavěné LoRa 868 MHz)",
+    "presetName_en": "Feather M0 RFM95 (onboard 868 MHz LoRa)",
+    "pins": [
+      {
+        "gpio": 20,
+        "label": "D20 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 21,
+        "label": "D21 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (A7/VBAT)",
+        "roles": [
+          "digital",
+          "analog"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8 (RFM95 CS)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní LoRa RFM95 CS",
+        "note_en": "Internal LoRa RFM95 CS"
+      },
+      {
+        "gpio": 4,
+        "label": "D4 (RFM95 RST)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní LoRa RFM95 RST",
+        "note_en": "Internal LoRa RFM95 RST"
+      }
+    ]
+  },
+  {
+    "id": "stm32_bluepill",
+    "name": "STM32 Blue Pill (F103C8T6)",
+    "manufacturer": "STMicroelectronics",
+    "family": "stm32",
+    "mcu": "STM32F103C8T6 (Cortex-M3)",
+    "pioPlatform": "ststm32@20.1.0",
+    "pioBoard": "bluepill_f103c8",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 20,
+    "flashKb": 64,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 3,
+    "adcChannels": 10,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0483:3748",
+      "1EAF:0004"
+    ],
+    "chipSignature": "STM32F103",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 23,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
+    "presetName_cs": "STM32 Blue Pill (Cortex-M3 72 MHz, 20KB RAM, USB-UART)",
+    "presetName_en": "STM32 Blue Pill (Cortex-M3 72 MHz, 20KB RAM, USB-UART)",
+    "pins": [
+      {
+        "gpio": 23,
+        "label": "PB7 (I2C1 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "PB6 (I2C1 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "PA0 (ADC0)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "PA1 (ADC1)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "PA2 (UART2 TX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "PA3 (UART2 RX)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "PA4 (SPI1 CS)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_cs"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "PA5 (SPI1 SCK)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "PA6 (SPI1 MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_miso",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "PA7 (SPI1 MOSI)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "PA9 (UART1 TX)",
+        "roles": [
+          "digital",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "PA10 (UART1 RX)",
+        "roles": [
+          "digital",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 26,
+        "label": "PB10 (I2C2 SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "uart_tx"
+        ]
+      },
+      {
+        "gpio": 27,
+        "label": "PB11 (I2C2 SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "uart_rx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stm32_nucleo_f401re",
+    "name": "STM32 Nucleo-64 F401RE",
+    "manufacturer": "STMicroelectronics",
+    "family": "stm32",
+    "mcu": "STM32F401RET6 (Cortex-M4)",
+    "pioPlatform": "ststm32@20.1.0",
+    "pioBoard": "nucleo_f401re",
+    "partitions": null,
+    "logicVoltage": 3.3,
+    "ramKb": 96,
+    "flashKb": 512,
+    "i2cBuses": 3,
+    "spiBuses": 3,
+    "uartCount": 3,
+    "adcChannels": 16,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "0483:374B"
+    ],
+    "chipSignature": "STM32F401",
+    "capabilities": [
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 14,
+      "scl": 15
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://www.st.com/en/evaluation-tools/nucleo-f401re.html",
+    "presetName_cs": "STM32 Nucleo F401RE (ST-LINK, 96KB RAM, 512KB Flash)",
+    "presetName_en": "STM32 Nucleo F401RE (ST-LINK, 96KB RAM, 512KB Flash)",
+    "pins": [
+      {
+        "gpio": 14,
+        "label": "D14 / PB9 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "D15 / PB8 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "D2 (INT0)",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "D3 (INT1/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "D4",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "D5 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "D6 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "D7",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 8,
+        "label": "D8",
+        "roles": [
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 9,
+        "label": "D9 (PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "D10 (SS/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_cs",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "D11 (MOSI/PWM)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_mosi",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "D12 (MISO)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_miso"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "D13 (SCK/LED)",
+        "roles": [
+          "digital",
+          "onewire",
+          "spi_sck"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "A0",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 15,
+        "label": "A1",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "A2",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "A3",
+        "roles": [
+          "analog",
+          "digital",
+          "onewire"
+        ]
+      },
+      {
+        "gpio": 0,
+        "label": "D0 (USB RX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      },
+      {
+        "gpio": 1,
+        "label": "D1 (USB TX)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Sériový USB UART",
+        "note_en": "USB Serial UART"
+      }
+    ]
+  },
+  {
+    "id": "heltec_wifi_lora_32_v3",
+    "name": "Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262)",
+    "manufacturer": "Heltec",
+    "family": "esp32",
+    "mcu": "ESP32-S3FN8 + SX1262 LoRa",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "heltec_wifi_lora_32_V3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 8192,
+    "i2cBuses": 2,
+    "spiBuses": 2,
+    "uartCount": 2,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "lora_radio",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 41,
+      "scl": 42
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://heltec.org/project/wifi-lora-32-v3/",
+    "presetName_cs": "Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262 + OLED)",
+    "presetName_en": "Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262 + OLED)",
+    "pins": [
+      {
+        "gpio": 41,
+        "label": "GPIO41 (Ext SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 42,
+        "label": "GPIO42 (Ext SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 4,
+        "label": "GPIO4 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 5,
+        "label": "GPIO5 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 6,
+        "label": "GPIO6 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 7,
+        "label": "GPIO7 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 19,
+        "label": "GPIO19",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 20,
+        "label": "GPIO20",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17 (OLED SDA)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní OLED SDA",
+        "note_en": "Onboard OLED SDA"
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (OLED SCL)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní OLED SCL",
+        "note_en": "Onboard OLED SCL"
+      },
+      {
+        "gpio": 8,
+        "label": "GPIO8 (LoRa CS)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní SX1262 CS",
+        "note_en": "Internal SX1262 CS"
+      }
+    ]
+  },
+  {
+    "id": "lilygo_t_beam",
+    "name": "LilyGO T-Beam (ESP32 + LoRa + GPS)",
+    "manufacturer": "LilyGO",
+    "family": "esp32",
+    "mcu": "ESP32 + SX1276/RFM95 + NEO-6M GPS",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "ttgo-t-beam",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 320,
+    "flashKb": 4096,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 4,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "10C4:EA60",
+      "1A86:55D4"
+    ],
+    "chipSignature": "ESP32",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "lora_radio",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 21,
+      "scl": 22
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series",
+    "presetName_cs": "LilyGO T-Beam (ESP32 + LoRa 868 MHz + GPS + 18650)",
+    "presetName_en": "LilyGO T-Beam (ESP32 + 868 MHz LoRa + GPS + 18650)",
+    "pins": [
+      {
+        "gpio": 21,
+        "label": "GPIO21 (SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 22,
+        "label": "GPIO22 (SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 14,
+        "label": "GPIO14",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 25,
+        "label": "GPIO25",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 32,
+        "label": "GPIO32 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 33,
+        "label": "GPIO33 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12 (GPS TX)",
+        "roles": [
+          "uart_tx"
+        ],
+        "reserved": true,
+        "note_cs": "Interní GPS UART",
+        "note_en": "Onboard GPS UART"
+      },
+      {
+        "gpio": 34,
+        "label": "GPIO34 (GPS RX)",
+        "roles": [
+          "uart_rx"
+        ],
+        "reserved": true,
+        "note_cs": "Interní GPS UART",
+        "note_en": "Onboard GPS UART"
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18 (LoRa CS)",
+        "roles": [],
+        "reserved": true,
+        "note_cs": "Interní LoRa CS",
+        "note_en": "Onboard LoRa CS"
+      }
+    ]
+  },
+  {
+    "id": "lilygo_t_display_s3",
+    "name": "LilyGO T-Display-S3 (ESP32-S3 + LCD)",
+    "manufacturer": "LilyGO",
+    "family": "esp32",
+    "mcu": "ESP32-S3R8 (16MB Flash, 8MB PSRAM)",
+    "pioPlatform": "espressif32@6.13.0",
+    "pioBoard": "lilygo-t-display-s3",
+    "partitions": "huge_app.csv",
+    "logicVoltage": 3.3,
+    "ramKb": 512,
+    "flashKb": 16384,
+    "i2cBuses": 2,
+    "spiBuses": 1,
+    "uartCount": 2,
+    "adcChannels": 6,
+    "uploadSpeed": 115200,
+    "monitorSpeed": 115200,
+    "usbVidPids": [
+      "303A:1001"
+    ],
+    "chipSignature": "ESP32-S3",
+    "capabilities": [
+      "wifi_24g",
+      "ble",
+      "esp_now",
+      "i2c",
+      "spi",
+      "uart",
+      "digital",
+      "onewire",
+      "analog",
+      "pwm",
+      "usb_uart"
+    ],
+    "defaultI2c": {
+      "bus": "Wire",
+      "sda": 43,
+      "scl": 44
+    },
+    "powerInit": null,
+    "verifiedSensors": [],
+    "verifiedTransports": [],
+    "docsUrl": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+    "presetName_cs": "LilyGO T-Display-S3 (1.9\" IPS LCD, STEMMA QT G43/G44)",
+    "presetName_en": "LilyGO T-Display-S3 (1.9\" IPS LCD, STEMMA QT G43/G44)",
+    "pins": [
+      {
+        "gpio": 43,
+        "label": "GPIO43 (Qwiic SDA)",
+        "roles": [
+          "i2c_sda",
+          "digital",
+          "onewire",
+          "uart_tx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 44,
+        "label": "GPIO44 (Qwiic SCL)",
+        "roles": [
+          "i2c_scl",
+          "digital",
+          "onewire",
+          "uart_rx",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 1,
+        "label": "GPIO1 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 2,
+        "label": "GPIO2 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 3,
+        "label": "GPIO3 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 10,
+        "label": "GPIO10 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 11,
+        "label": "GPIO11 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 12,
+        "label": "GPIO12 (ADC)",
+        "roles": [
+          "digital",
+          "onewire",
+          "analog",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 13,
+        "label": "GPIO13",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 16,
+        "label": "GPIO16",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 17,
+        "label": "GPIO17",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      },
+      {
+        "gpio": 18,
+        "label": "GPIO18",
+        "roles": [
+          "digital",
+          "onewire",
+          "pwm"
+        ]
+      }
+    ]
+  }
+]

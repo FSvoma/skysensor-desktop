@@ -1,0 +1,42 @@
+{
+  "name": "skysensor-desktop",
+  "version": "0.1.0-alpha.1",
+  "description": "Unified SkySensor Desktop — combines Companion Tools and Firmware Builder with shared DPAPI credentials and decoupled feature modules.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron src/main/main.js",
+    "test": "node tests/run_tests.mjs",
+    "verify-asar": "node scripts/verify_asar.mjs",
+    "pack:dir": "electron-builder --dir --publish never",
+    "dist:win": "electron-builder --win nsis --publish never"
+  },
+  "author": "SkySensor (FSvoma)",
+  "license": "MIT",
+  "build": {
+    "appId": "me.skysensor.desktop",
+    "productName": "SkySensor Desktop",
+    "publish": null,
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*.js",
+      "src/**/*.json",
+      "src/**/*.pem",
+      "src/**/*.html",
+      "src/**/*.css",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-release/
+*.exe
+*.blockmap
+*.log
+.env
+*.pem
+!src/features/firmware/core/signing-public-key.pem
+skysensor_credentials.h

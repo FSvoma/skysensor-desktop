@@ -1,0 +1,4321 @@
+[
+  {
+    "id": "dht11",
+    "name": "DHT11",
+    "category": "temp_hum",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_dht11",
+    "docsUrl": "https://www.mouser.com/datasheet/2/758/DHT11-Technical-Data-Sheet-Translated-Version-1143054.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Základní digitální senzor teploty a vlhkosti (0–50 °C, bez externí knihovny).",
+    "description_en": "Basic digital temp & humidity sensor (0-50 C, built-in driver)."
+  },
+  {
+    "id": "dht22",
+    "name": "DHT22",
+    "category": "temp_hum",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 10,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/DHT sensor library @ 1.4.6"
+    ],
+    "driverFamily": "lib_dht22",
+    "docsUrl": "https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Přesnější jednodrátový senzor (-40 až +80 °C, 0–100 % RH).",
+    "description_en": "Higher-accuracy single-wire sensor (-40 to +80 C, 0-100% RH)."
+  },
+  {
+    "id": "am2302",
+    "name": "AM2302 (zapouzdřený DHT22)",
+    "category": "temp_hum",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 10,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/DHT sensor library @ 1.4.6"
+    ],
+    "driverFamily": "lib_dht22",
+    "docsUrl": "https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Zapouzdřená varianta DHT22 s vestavěným pull-up rezistorem.",
+    "description_en": "Enclosed DHT22 variant with built-in pull-up resistor."
+  },
+  {
+    "id": "sht20",
+    "name": "Sensirion SHT20",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.1,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_htu21_sht2x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT20",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Průmyslový I²C senzor teploty a vlhkosti (pevná adresa 0x40).",
+    "description_en": "Industrial I2C temp & humidity sensor (fixed address 0x40)."
+  },
+  {
+    "id": "sht21",
+    "name": "Sensirion SHT21",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.1,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_htu21_sht2x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT21",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Přesný I²C senzor (±0.3 °C, ±2 % RH, pevná adresa 0x40).",
+    "description_en": "Accurate I2C sensor (±0.3 C, ±2% RH, fixed address 0x40)."
+  },
+  {
+    "id": "sht30",
+    "name": "Sensirion SHT30 (ENV II)",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 4,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht3x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT30-DIS-B",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Fyzicky ověřený I²C senzor v M5Stack ENV II (adresy 0x44/0x45).",
+    "description_en": "Hardware-verified I2C sensor in M5Stack ENV II (0x44/0x45)."
+  },
+  {
+    "id": "sht31",
+    "name": "Sensirion SHT31",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 4,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht3x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT31-DIS-B",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Vyšší přesnost řady SHT3x (±0.2 °C, ±2 % RH).",
+    "description_en": "Higher-accuracy SHT3x variant (±0.2 C, ±2% RH)."
+  },
+  {
+    "id": "sht35",
+    "name": "Sensirion SHT35",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 4,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht3x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT35-DIS-F",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Špičková přesnost řady SHT3x (±0.1 °C, ±1.5 % RH).",
+    "description_en": "Top-accuracy SHT3x variant (±0.1 C, ±1.5% RH)."
+  },
+  {
+    "id": "sht40",
+    "name": "Sensirion SHT40",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.08,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht4x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT40",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "4. generace Sensirion I²C senzoru (CRC-8, nízká spotřeba).",
+    "description_en": "4th-gen Sensirion I2C sensor (CRC-8, ultra-low power)."
+  },
+  {
+    "id": "sht41",
+    "name": "Sensirion SHT41",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.08,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht4x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT41",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "4. generace Sensirion (±0.2 °C, ±1.8 % RH).",
+    "description_en": "4th-gen Sensirion (±0.2 C, ±1.8% RH)."
+  },
+  {
+    "id": "sht45",
+    "name": "Sensirion SHT45",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x44",
+    "altAddresses": [
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.08,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_sht4x",
+    "docsUrl": "https://sensirion.com/products/catalog/SHT45",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Referenční přesnost (±0.1 °C, ±1.0 % RH).",
+    "description_en": "Reference accuracy (±0.1 C, ±1.0% RH)."
+  },
+  {
+    "id": "aht10",
+    "name": "Aosong AHT10",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x38",
+    "altAddresses": [
+      "0x38",
+      "0x39"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ahtx0",
+    "docsUrl": "https://server4.eca.ir/eshop/AHT10/Aosong_AHT10_en_draft_0c.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Cenově dostupný I²C senzor teploty a vlhkosti (0x38/0x39).",
+    "description_en": "Affordable I2C temp & humidity sensor (0x38/0x39)."
+  },
+  {
+    "id": "aht20",
+    "name": "Aosong AHT20",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x38",
+    "altAddresses": [
+      "0x38"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ahtx0",
+    "docsUrl": "http://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT20.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Vylepšený AHT s širším napětím (pevná adresa 0x38).",
+    "description_en": "Improved AHT with wider voltage (fixed address 0x38)."
+  },
+  {
+    "id": "aht21",
+    "name": "Aosong AHT21",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x38",
+    "altAddresses": [
+      "0x38"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.2,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ahtx0",
+    "docsUrl": "http://www.aosong.com/en/products-60.html",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Často kombinovaný s ENS160 na společném modulu (0x38).",
+    "description_en": "Often paired with ENS160 on breakout boards (0x38)."
+  },
+  {
+    "id": "htu21d",
+    "name": "TE HTU21D",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.5,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_htu21_sht2x",
+    "docsUrl": "https://www.te.com/en/product-CAT-HSC0004.html",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Klasický I²C senzor kompatibilní s SHT21 (pevná adresa 0x40).",
+    "description_en": "Classic I2C sensor compatible with SHT21 (fixed 0x40)."
+  },
+  {
+    "id": "ds18b20",
+    "name": "DS18B20 (1-Wire)",
+    "category": "temp_hum",
+    "bus": "onewire",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "paulstoffregen/OneWire @ 2.3.8",
+      "milesburton/DallasTemperature @ 3.11.0"
+    ],
+    "driverFamily": "lib_ds18b20",
+    "docsUrl": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Digitální 1-Wire teploměr (-55 až +125 °C, vyžaduje 4.7 kΩ pull-up).",
+    "description_en": "Digital 1-Wire thermometer (-55 to +125 C, needs 4.7 kOhm pull-up)."
+  },
+  {
+    "id": "tmp36",
+    "name": "TMP36 (analogový)",
+    "category": "temp_hum",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.7,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_tmp36",
+    "docsUrl": "https://www.analog.com/media/en/technical-documentation/data-sheets/tmp35_36_37.pdf",
+    "calibration_cs": "Výstup 500 mV @ 0 °C, 10 mV/°C — kalibrujte dle reference ADC.",
+    "calibration_en": "500 mV @ 0 C, 10 mV/C — calibrate against ADC reference.",
+    "description_cs": "Analogový teplotní senzor bez nutnosti záporného napájení.",
+    "description_en": "Analog temperature sensor (-40 to +125 C)."
+  },
+  {
+    "id": "lm35",
+    "name": "LM35 (analogový)",
+    "category": "temp_hum",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4,
+      20
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_lm35",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+    "calibration_cs": "10 mV/°C, vyžaduje napájení min. 4 V.",
+    "calibration_en": "10 mV/C, requires >=4V supply.",
+    "description_cs": "Lineární analogový teploměr (10 mV/°C).",
+    "description_en": "Linear analog thermometer (10 mV/C)."
+  },
+  {
+    "id": "tmp117",
+    "name": "TI TMP117 (vysoce přesný)",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x48",
+    "altAddresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 4,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_tmp117",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/tmp117.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Laboratorní přesnost ±0.1 °C bez kalibrace (až 4 kusy na I²C).",
+    "description_en": "Lab-grade ±0.1 C accuracy without calibration (up to 4 on I2C)."
+  },
+  {
+    "id": "bme280",
+    "name": "Bosch BME280",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x76",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h",
+      "p"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      },
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 18,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit BME280 Library @ 2.2.4"
+    ],
+    "driverFamily": "lib_bme280",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Kombinovaný senzor teploty, vlhkosti a tlaku (0x76/0x77).",
+    "description_en": "Combined temp, humidity, and pressure sensor (0x76/0x77)."
+  },
+  {
+    "id": "bme680",
+    "name": "Bosch BME680 (T+H+P+VOC)",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h",
+      "p",
+      "iaq"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      },
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "iaq",
+        "unit": "index",
+        "label_cs": "Index kvality vzduchu",
+        "label_en": "Air Quality Index",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 24,
+    "minIntervalSec": 2,
+    "warmupSec": 300,
+    "libDeps": [
+      "adafruit/Adafruit BME680 Library @ 2.0.5"
+    ],
+    "driverFamily": "lib_bme680",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme680/",
+    "calibration_cs": "Plynový senzor vyžaduje 5 min zahřátí (IAQ vyžaduje rozšíření API).",
+    "calibration_en": "Gas heater requires 5 min warmup (IAQ needs API extension).",
+    "description_cs": "Teplota, vlhkost, tlak a odpor plynového senzoru VOC.",
+    "description_en": "Temp, humidity, pressure, and VOC gas resistance."
+  },
+  {
+    "id": "bme688",
+    "name": "Bosch BME688 (T+H+P+VOC AI)",
+    "category": "temp_hum",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t",
+      "h",
+      "p",
+      "iaq"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      },
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "iaq",
+        "unit": "index",
+        "label_cs": "Index kvality vzduchu",
+        "label_en": "Air Quality Index",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 24,
+    "minIntervalSec": 2,
+    "warmupSec": 300,
+    "libDeps": [
+      "adafruit/Adafruit BME680 Library @ 2.0.5"
+    ],
+    "driverFamily": "lib_bme680",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme688/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Nástupce BME680 s programovatelným plynovým profilem.",
+    "description_en": "BME680 successor with programmable gas scanner."
+  },
+  {
+    "id": "bmp180",
+    "name": "Bosch BMP180",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x77"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit BMP085 Library @ 1.2.4"
+    ],
+    "driverFamily": "lib_bmp180",
+    "docsUrl": "https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Starší barometrický senzor tlaku (pevná adresa 0x77).",
+    "description_en": "Legacy barometric pressure sensor (fixed address 0x77)."
+  },
+  {
+    "id": "bmp280",
+    "name": "Bosch BMP280 (ENV II)",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x76",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 5,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_bmp280",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp280/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Fyzicky ověřený barometr v ENV II (bez externí knihovny).",
+    "description_en": "Hardware-verified barometer in ENV II (zero external libs)."
+  },
+  {
+    "id": "bmp388",
+    "name": "Bosch BMP388",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.65,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit BMP3XX Library @ 2.1.6"
+    ],
+    "driverFamily": "lib_bmp3xx",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp388/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Vysoce přesný barometr (±0.5 hPa, rozlišení výšky 0.08 m).",
+    "description_en": "High-precision barometer (±0.5 hPa, 0.08m altitude resolution)."
+  },
+  {
+    "id": "bmp390",
+    "name": "Bosch BMP390",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.65,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit BMP3XX Library @ 2.1.6"
+    ],
+    "driverFamily": "lib_bmp3xx",
+    "docsUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Nejnovější generace přesného barometru Bosch.",
+    "description_en": "Latest-gen precision Bosch barometer."
+  },
+  {
+    "id": "dps310",
+    "name": "Infineon DPS310",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit DPS310 @ 1.1.5"
+    ],
+    "driverFamily": "lib_dps310",
+    "docsUrl": "https://www.infineon.com/cms/en/product/sensor/pressure-sensors/pressure-sensors-for-iot/dps310/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Miniaturní barometr s přesností ±0.002 hPa (relativní).",
+    "description_en": "Miniature barometer with ±0.002 hPa relative precision."
+  },
+  {
+    "id": "lps22hb",
+    "name": "ST LPS22HB",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x5C",
+    "altAddresses": [
+      "0x5C",
+      "0x5D"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit LPS2X @ 2.0.6"
+    ],
+    "driverFamily": "lib_lps22",
+    "docsUrl": "https://www.st.com/resource/en/datasheet/lps22hb.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "MEMS barometr STMicroelectronics (260–1260 hPa).",
+    "description_en": "STMicroelectronics MEMS barometer (260-1260 hPa)."
+  },
+  {
+    "id": "ms5611",
+    "name": "TE MS5611",
+    "category": "pressure",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x77",
+    "altAddresses": [
+      "0x76",
+      "0x77"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "p",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "p",
+        "unit": "hPa",
+        "label_cs": "Tlak",
+        "label_en": "Pressure",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 10,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "robtillaart/MS5611 @ ^0.4.0"
+    ],
+    "driverFamily": "lib_ms5611",
+    "docsUrl": "https://www.te.com/en/product-CAT-BLPS0036.html",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "24-bitový barometr pro meteorologii a letectví.",
+    "description_en": "24-bit high-resolution barometer for weather & aviation."
+  },
+  {
+    "id": "sgp30",
+    "name": "Sensirion SGP30 (eCO2 + TVOC)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x58",
+    "altAddresses": [
+      "0x58"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "co2",
+      "tvoc"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "tvoc",
+        "unit": "ppb",
+        "label_cs": "TVOC",
+        "label_en": "TVOC",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 15,
+    "libDeps": [
+      "adafruit/Adafruit SGP30 Sensor @ 2.0.3"
+    ],
+    "driverFamily": "lib_sgp30",
+    "docsUrl": "https://sensirion.com/products/catalog/SGP30",
+    "calibration_cs": "15 s inicializace; doporučena kompenzace absolutní vlhkostí.",
+    "calibration_en": "15s warmup; humidity compensation recommended.",
+    "description_cs": "MOx senzor TVOC a odhadovaného eCO₂ (adresa 0x58).",
+    "description_en": "MOx TVOC and equivalent CO2 sensor (0x58)."
+  },
+  {
+    "id": "sgp40",
+    "name": "Sensirion SGP40 (VOC Index)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x59",
+    "altAddresses": [
+      "0x59"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "iaq"
+    ],
+    "metricDetails": [
+      {
+        "key": "iaq",
+        "unit": "index",
+        "label_cs": "Index kvality vzduchu",
+        "label_en": "Air Quality Index",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 60,
+    "libDeps": [
+      "adafruit/Adafruit SGP40 Sensor @ 1.1.4"
+    ],
+    "driverFamily": "lib_sgp40",
+    "docsUrl": "https://sensirion.com/products/catalog/SGP40",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Senzor VOC indexu 0–500 (adresa 0x59).",
+    "description_en": "VOC index 0-500 sensor (0x59)."
+  },
+  {
+    "id": "sgp41",
+    "name": "Sensirion SGP41 (VOC + NOx)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x59",
+    "altAddresses": [
+      "0x59"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "iaq",
+      "tvoc"
+    ],
+    "metricDetails": [
+      {
+        "key": "iaq",
+        "unit": "index",
+        "label_cs": "Index kvality vzduchu",
+        "label_en": "Air Quality Index",
+        "apiSupported": true
+      },
+      {
+        "key": "tvoc",
+        "unit": "ppb",
+        "label_cs": "TVOC",
+        "label_en": "TVOC",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 60,
+    "libDeps": [
+      "sensirion/Sensirion I2C SGP41 @ 1.0.0"
+    ],
+    "driverFamily": "lib_sgp41",
+    "docsUrl": "https://sensirion.com/products/catalog/SGP41",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Duální MOx senzor VOC a NOx (adresa 0x59).",
+    "description_en": "Dual VOC and NOx MOx sensor (0x59)."
+  },
+  {
+    "id": "ccs811",
+    "name": "ams CCS811 (eCO2 + TVOC)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x5A",
+    "altAddresses": [
+      "0x5A",
+      "0x5B"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "co2",
+      "tvoc"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "tvoc",
+        "unit": "ppb",
+        "label_cs": "TVOC",
+        "label_en": "TVOC",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.8,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 15,
+    "minIntervalSec": 2,
+    "warmupSec": 1200,
+    "libDeps": [
+      "adafruit/Adafruit CCS811 Library @ 1.1.3"
+    ],
+    "driverFamily": "lib_ccs811",
+    "docsUrl": "https://cdn-learn.adafruit.com/assets/assets/000/044/636/original/CCS811_DS000459_2-00-1098798.pdf",
+    "calibration_cs": "Vyžaduje 20 min zahřátí a I²C clock stretching.",
+    "calibration_en": "Requires 20 min warmup and I2C clock stretching.",
+    "description_cs": "Digitální senzor eCO₂ a TVOC (0x5A/0x5B).",
+    "description_en": "Digital eCO2 and TVOC sensor (0x5A/0x5B)."
+  },
+  {
+    "id": "ens160",
+    "name": "ScioSense ENS160 (AQI + eCO2 + TVOC)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x53",
+    "altAddresses": [
+      "0x52",
+      "0x53"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "iaq",
+      "co2",
+      "tvoc"
+    ],
+    "metricDetails": [
+      {
+        "key": "iaq",
+        "unit": "index",
+        "label_cs": "Index kvality vzduchu",
+        "label_en": "Air Quality Index",
+        "apiSupported": true
+      },
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "tvoc",
+        "unit": "ppb",
+        "label_cs": "TVOC",
+        "label_en": "TVOC",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 180,
+    "libDeps": [
+      "sparkfun/SparkFun Indoor Air Quality Sensor - ENS160 @ 1.1.0"
+    ],
+    "driverFamily": "lib_ens160",
+    "docsUrl": "https://www.sciosense.com/products/environmental-sensors/digital-multi-gas-sensor/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Moderní náhrada CCS811 bez problémů s clock stretchingem.",
+    "description_en": "Modern CCS811 replacement without clock-stretching issues."
+  },
+  {
+    "id": "scd30",
+    "name": "Sensirion SCD30 (NDIR CO2 + T + H)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x61",
+    "altAddresses": [
+      "0x61"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "co2",
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 20,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [
+      "adafruit/Adafruit SCD30 @ 1.0.11"
+    ],
+    "driverFamily": "lib_scd30",
+    "docsUrl": "https://sensirion.com/products/catalog/SCD30",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Skutečný optický NDIR senzor CO₂ s teplotou a vlhkostí.",
+    "description_en": "True optical NDIR CO2 sensor with temp & humidity."
+  },
+  {
+    "id": "scd40",
+    "name": "Sensirion SCD40 (Fotoakustický CO2)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x62",
+    "altAddresses": [
+      "0x62"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "co2",
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      5.5
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 18,
+    "minIntervalSec": 5,
+    "warmupSec": 0,
+    "libDeps": [
+      "sensirion/Sensirion I2C SCD4x @ 0.4.0"
+    ],
+    "driverFamily": "lib_scd4x",
+    "docsUrl": "https://sensirion.com/products/catalog/SCD40",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Miniaturní fotoakustický senzor skutečného CO₂ (400–2000 ppm).",
+    "description_en": "Miniature photoacoustic true CO2 sensor (400-2000 ppm)."
+  },
+  {
+    "id": "scd41",
+    "name": "Sensirion SCD41 (CO2 400–5000 ppm)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x62",
+    "altAddresses": [
+      "0x62"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "co2",
+      "t",
+      "h"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      },
+      {
+        "key": "h",
+        "unit": "%",
+        "label_cs": "Vlhkost",
+        "label_en": "Humidity",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      5.5
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 18,
+    "minIntervalSec": 5,
+    "warmupSec": 0,
+    "libDeps": [
+      "sensirion/Sensirion I2C SCD4x @ 0.4.0"
+    ],
+    "driverFamily": "lib_scd4x",
+    "docsUrl": "https://sensirion.com/products/catalog/SCD41",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Rozšířený rozsah CO₂ (400–5000 ppm) s single-shot režimem.",
+    "description_en": "Extended CO2 range (400-5000 ppm) with single-shot mode."
+  },
+  {
+    "id": "mhz19b",
+    "name": "Winsen MH-Z19B / MH-Z19C (NDIR CO2)",
+    "category": "air_quality",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "co2",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4.5,
+      5.5
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 180,
+    "libDeps": [],
+    "driverFamily": "builtin_mhz19",
+    "docsUrl": "https://www.winsen-sensor.com/d/files/infrared-gas-sensor/mh-z19b-co2-ver1_0.pdf",
+    "calibration_cs": "Napájení 5 V, UART logika 3.3 V; 3 min zahřívání.",
+    "calibration_en": "5V power, 3.3V UART logic; 3 min warmup.",
+    "description_cs": "Oblíbený UART NDIR senzor CO₂ (9600 baud).",
+    "description_en": "Popular UART NDIR CO2 sensor (9600 baud)."
+  },
+  {
+    "id": "senseair_s8",
+    "name": "Senseair S8 (Modbus UART CO2)",
+    "category": "air_quality",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "co2"
+    ],
+    "metricDetails": [
+      {
+        "key": "co2",
+        "unit": "ppm",
+        "label_cs": "CO₂",
+        "label_en": "CO2",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4.5,
+      5.25
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 60,
+    "libDeps": [],
+    "driverFamily": "builtin_senseair_s8",
+    "docsUrl": "https://senseair.com/products/size-counts/s8-lp/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Velmi přesný NDIR CO₂ senzor s protokolem Modbus přes UART.",
+    "description_en": "High-accuracy NDIR CO2 sensor over UART Modbus."
+  },
+  {
+    "id": "pms5003",
+    "name": "Plantower PMS5003 (PM1/2.5/10)",
+    "category": "air_quality",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "pm1",
+      "pm25",
+      "pm10"
+    ],
+    "metricDetails": [
+      {
+        "key": "pm1",
+        "unit": "µg/m³",
+        "label_cs": "PM1.0",
+        "label_en": "PM1.0",
+        "apiSupported": true
+      },
+      {
+        "key": "pm25",
+        "unit": "µg/m³",
+        "label_cs": "PM2.5",
+        "label_en": "PM2.5",
+        "apiSupported": true
+      },
+      {
+        "key": "pm10",
+        "unit": "µg/m³",
+        "label_cs": "PM10",
+        "label_en": "PM10",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5.5
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [],
+    "driverFamily": "builtin_pmsx003",
+    "docsUrl": "https://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Laserový senzor prachových částic PM1.0, PM2.5 a PM10 (UART 9600).",
+    "description_en": "Laser particulate matter sensor PM1/2.5/10 (UART 9600)."
+  },
+  {
+    "id": "pms7003",
+    "name": "Plantower PMS7003 (tenký PM1/2.5/10)",
+    "category": "air_quality",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "pm1",
+      "pm25",
+      "pm10"
+    ],
+    "metricDetails": [
+      {
+        "key": "pm1",
+        "unit": "µg/m³",
+        "label_cs": "PM1.0",
+        "label_en": "PM1.0",
+        "apiSupported": true
+      },
+      {
+        "key": "pm25",
+        "unit": "µg/m³",
+        "label_cs": "PM2.5",
+        "label_en": "PM2.5",
+        "apiSupported": true
+      },
+      {
+        "key": "pm10",
+        "unit": "µg/m³",
+        "label_cs": "PM10",
+        "label_en": "PM10",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5.5
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [],
+    "driverFamily": "builtin_pmsx003",
+    "docsUrl": "https://download.kamami.pl/p564008-PMS7003%20series%20data%20manua_English_V2.5.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Kompaktní verze PMS5003 se stejným binárním UART protokolem.",
+    "description_en": "Slim PMS5003 variant using identical binary UART protocol."
+  },
+  {
+    "id": "sds011",
+    "name": "Nova SDS011 (PM2.5 + PM10)",
+    "category": "air_quality",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "pm25",
+      "pm10"
+    ],
+    "metricDetails": [
+      {
+        "key": "pm25",
+        "unit": "µg/m³",
+        "label_cs": "PM2.5",
+        "label_en": "PM2.5",
+        "apiSupported": true
+      },
+      {
+        "key": "pm10",
+        "unit": "µg/m³",
+        "label_cs": "PM10",
+        "label_en": "PM10",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4.7,
+      5.3
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [],
+    "driverFamily": "builtin_sds011",
+    "docsUrl": "https://cdn-reichelt.de/documents/datenblatt/X200/SDS011-DATASHEET.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Laserový senzor PM2.5 a PM10 s ventilátorem (UART 9600).",
+    "description_en": "Laser PM2.5 & PM10 sensor with fan (UART 9600)."
+  },
+  {
+    "id": "sps30",
+    "name": "Sensirion SPS30 (I2C PM1/2.5/10)",
+    "category": "air_quality",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x69",
+    "altAddresses": [
+      "0x69"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "pm1",
+      "pm25",
+      "pm10"
+    ],
+    "metricDetails": [
+      {
+        "key": "pm1",
+        "unit": "µg/m³",
+        "label_cs": "PM1.0",
+        "label_en": "PM1.0",
+        "apiSupported": true
+      },
+      {
+        "key": "pm25",
+        "unit": "µg/m³",
+        "label_cs": "PM2.5",
+        "label_en": "PM2.5",
+        "apiSupported": true
+      },
+      {
+        "key": "pm10",
+        "unit": "µg/m³",
+        "label_cs": "PM10",
+        "label_en": "PM10",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4.5,
+      5.5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 18,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [
+      "sensirion/Sensirion I2C SPS30 @ 1.0.0"
+    ],
+    "driverFamily": "lib_sps30",
+    "docsUrl": "https://sensirion.com/products/catalog/SPS30",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Průmyslový samočisticí senzor prachových částic (I²C 0x69).",
+    "description_en": "Industrial self-cleaning particulate matter sensor (I2C 0x69)."
+  },
+  {
+    "id": "mq2",
+    "name": "MQ-2 (hořlavé plyny / kouř)",
+    "category": "air_quality",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "gas_raw"
+    ],
+    "metricDetails": [
+      {
+        "key": "gas_raw",
+        "unit": "raw",
+        "label_cs": "Surový plyn (ADC)",
+        "label_en": "Raw Gas (ADC)",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 180,
+    "libDeps": [],
+    "driverFamily": "builtin_analog_raw",
+    "docsUrl": "https://www.pololu.com/file/0J309/MQ2.pdf",
+    "calibration_cs": "Topné tělísko 5 V (~150 mA); pro 3.3V ADC použijte napěťový dělič!",
+    "calibration_en": "5V heater (~150 mA); use voltage divider for 3.3V ADC!",
+    "description_cs": "Analogový senzor LPG, propanu, vodíku a kouře.",
+    "description_en": "Analog LPG, propane, hydrogen, and smoke sensor."
+  },
+  {
+    "id": "mq135",
+    "name": "MQ-135 (kvalita vzduchu / NH3 / kouř)",
+    "category": "air_quality",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "gas_raw"
+    ],
+    "metricDetails": [
+      {
+        "key": "gas_raw",
+        "unit": "raw",
+        "label_cs": "Surový plyn (ADC)",
+        "label_en": "Raw Gas (ADC)",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 180,
+    "libDeps": [],
+    "driverFamily": "builtin_analog_raw",
+    "docsUrl": "https://www.electronicoscaldas.com/datasheet/MQ-135_Hanwei.pdf",
+    "calibration_cs": "Vyžaduje 5 V napájení a dělič pro 3.3V ADC.",
+    "calibration_en": "Requires 5V heater and divider for 3.3V ADC.",
+    "description_cs": "Analogový senzor znečištění ovzduší (NH3, NOx, benzen, kouř).",
+    "description_en": "Analog air-quality gas sensor (NH3, NOx, benzene, smoke)."
+  },
+  {
+    "id": "bh1750",
+    "name": "ROHM BH1750 (osvětlení lux)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x23",
+    "altAddresses": [
+      "0x23",
+      "0x5C"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 8,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "claws/BH1750 @ 1.3.0"
+    ],
+    "driverFamily": "lib_bh1750",
+    "docsUrl": "https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Digitální I²C luxmetr 1–65535 lx (0x23 / 0x5C).",
+    "description_en": "Digital I2C ambient light sensor 1-65535 lx (0x23/0x5C)."
+  },
+  {
+    "id": "veml7700",
+    "name": "Vishay VEML7700 (široký rozsah lux)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x10",
+    "altAddresses": [
+      "0x10"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.5,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit VEML7700 Library @ 2.1.6"
+    ],
+    "driverFamily": "lib_veml7700",
+    "docsUrl": "https://www.vishay.com/docs/84286/veml7700.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "16-bitový luxmetr 0–120 000 lx (pevná adresa 0x10).",
+    "description_en": "16-bit ambient light sensor 0-120,000 lx (fixed 0x10)."
+  },
+  {
+    "id": "tsl2561",
+    "name": "ams TSL2561 (viditelné + IR lux)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x39",
+    "altAddresses": [
+      "0x29",
+      "0x39",
+      "0x49"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit TSL2561 @ 1.1.2"
+    ],
+    "driverFamily": "lib_tsl2561",
+    "docsUrl": "https://cdn-shop.adafruit.com/datasheets/TSL2561.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Digitální světelný senzor se 3 volitelnými I²C adresami.",
+    "description_en": "Digital light sensor with 3 selectable I2C addresses."
+  },
+  {
+    "id": "tsl2591",
+    "name": "ams TSL2591 (vysoký dynamický rozsah)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x29",
+    "altAddresses": [
+      "0x29"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit TSL2591 Library @ 1.4.5"
+    ],
+    "driverFamily": "lib_tsl2591",
+    "docsUrl": "https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Dynamický rozsah 600M:1, vhodný i pro noční oblohu.",
+    "description_en": "600M:1 dynamic range, suitable even for night sky."
+  },
+  {
+    "id": "veml6075",
+    "name": "Vishay VEML6075 (UVA/UVB -> UVI)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x10",
+    "altAddresses": [
+      "0x10"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "uv"
+    ],
+    "metricDetails": [
+      {
+        "key": "uv",
+        "unit": "UVI",
+        "label_cs": "UV index",
+        "label_en": "UV Index",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit VEML6075 Library @ ^2.1.0"
+    ],
+    "driverFamily": "lib_veml6075",
+    "docsUrl": "https://www.vishay.com/docs/84304/veml6075.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Senzor UVA/UVB záření a UV indexu (pozor: adresa 0x10 koliduje s VEML7700).",
+    "description_en": "UVA/UVB & UV index sensor (note: 0x10 collides with VEML7700)."
+  },
+  {
+    "id": "ltr390",
+    "name": "Lite-On LTR390 (UV index + Lux)",
+    "category": "light_uv",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x53",
+    "altAddresses": [
+      "0x53"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "uv",
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "uv",
+        "unit": "UVI",
+        "label_cs": "UV index",
+        "label_en": "UV Index",
+        "apiSupported": true
+      },
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit LTR390 Library @ ^1.1.2"
+    ],
+    "driverFamily": "lib_ltr390",
+    "docsUrl": "https://optoelectronics.liteon.com/upload/download/DS86-2015-0004/LTR-390UV_Final_%20DS_V1%201.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Kombinovaný senzor UV indexu a okolního osvětlení (0x53).",
+    "description_en": "Combined UV index and ambient light sensor (0x53)."
+  },
+  {
+    "id": "ldr_analog",
+    "name": "Fotorezistor LDR (analogový)",
+    "category": "light_uv",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "lux"
+    ],
+    "metricDetails": [
+      {
+        "key": "lux",
+        "unit": "lx",
+        "label_cs": "Osvětlení",
+        "label_en": "Illuminance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ldr",
+    "docsUrl": "https://en.wikipedia.org/wiki/Photoresistor",
+    "calibration_cs": "Zapojte do děliče s 10 kΩ rezistorem; orientační přepočet na lux.",
+    "calibration_en": "Wire with 10 kOhm resistor divider; approximate lux scaling.",
+    "description_cs": "Jednoduchý analogový fotorezistor pro detekci světla.",
+    "description_en": "Simple analog LDR photoresistor."
+  },
+  {
+    "id": "anemometer_pulse",
+    "name": "Anemometr (pulzní / jazýčkový kontakt)",
+    "category": "weather",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "w"
+    ],
+    "metricDetails": [
+      {
+        "key": "w",
+        "unit": "m/s",
+        "label_cs": "Rychlost větru",
+        "label_en": "Wind Speed",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_anemometer",
+    "docsUrl": "https://www.sparkfun.com/datasheets/Sensors/Weather/Weather%20Sensor%20Assembly..pdf",
+    "calibration_cs": "Výchozí konstanta 0.667 m/s na 1 Hz (upravitelné v kódu dle výrobce).",
+    "calibration_en": "Default 0.667 m/s per Hz (adjust to your anemometer datasheet).",
+    "description_cs": "Měření rychlosti větru pomocí přerušení / počítání pulzů.",
+    "description_en": "Wind speed measurement via pulse counting / interrupts."
+  },
+  {
+    "id": "wind_vane_analog",
+    "name": "Směrovka větru (odporová analogová)",
+    "category": "weather",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "wd"
+    ],
+    "metricDetails": [
+      {
+        "key": "wd",
+        "unit": "°",
+        "label_cs": "Směr větru",
+        "label_en": "Wind Direction",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_wind_vane",
+    "docsUrl": "https://www.sparkfun.com/datasheets/Sensors/Weather/Weather%20Sensor%20Assembly..pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Analogová směrovka 0–360° (8/16 směrů dle napěťového děliče).",
+    "description_en": "Analog 0-360 deg wind vane (8/16 directions via resistor ladder)."
+  },
+  {
+    "id": "rain_gauge_tipping",
+    "name": "Srážkoměr (člunkový / tipping bucket)",
+    "category": "weather",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "r"
+    ],
+    "metricDetails": [
+      {
+        "key": "r",
+        "unit": "mm",
+        "label_cs": "Srážky",
+        "label_en": "Rainfall",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_rain_gauge",
+    "docsUrl": "https://www.sparkfun.com/datasheets/Sensors/Weather/Weather%20Sensor%20Assembly..pdf",
+    "calibration_cs": "Výchozí 0.2794 mm na překlopení člunku.",
+    "calibration_en": "Default 0.2794 mm per bucket tip.",
+    "description_cs": "Přesný pulzní srážkoměr s přerušením na sestupnou hranu.",
+    "description_en": "Interrupt-driven tipping-bucket rain gauge."
+  },
+  {
+    "id": "rain_detector",
+    "name": "Detektor deště (kapková deska)",
+    "category": "weather",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "rain_det"
+    ],
+    "metricDetails": [
+      {
+        "key": "rain_det",
+        "unit": "bool",
+        "label_cs": "Detekce deště",
+        "label_en": "Rain Detected",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_digital_in",
+    "docsUrl": "https://components101.com/sensors/rain-drop-sensor-module",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Digitální detekce přítomnosti kapek deště (DO výstup).",
+    "description_en": "Digital raindrop presence detector (DO output)."
+  },
+  {
+    "id": "solar_pyranometer",
+    "name": "Senzor slunečního záření (Pyranometr 0–3V)",
+    "category": "weather",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "sol"
+    ],
+    "metricDetails": [
+      {
+        "key": "sol",
+        "unit": "W/m²",
+        "label_cs": "Sluneční záření",
+        "label_en": "Solar Irradiance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_solar",
+    "docsUrl": "https://en.wikipedia.org/wiki/Pyranometer",
+    "calibration_cs": "Výchozí přepočet 0–3.3 V -> 0–1500 W/m².",
+    "calibration_en": "Default scaling 0-3.3V -> 0-1500 W/m2.",
+    "description_cs": "Analogový senzor intenzity globálního slunečního záření (W/m²).",
+    "description_en": "Analog solar irradiance sensor (W/m2)."
+  },
+  {
+    "id": "soil_capacitive",
+    "name": "Kapacitní senzor půdní vlhkosti v1.2",
+    "category": "soil_water",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "sm"
+    ],
+    "metricDetails": [
+      {
+        "key": "sm",
+        "unit": "%",
+        "label_cs": "Vlhkost půdy",
+        "label_en": "Soil Moisture",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_soil",
+    "docsUrl": "https://wiki.dfrobot.com/Capacitive_Soil_Moisture_Sensor_SKU_SEN0193",
+    "calibration_cs": "Zkalibrujte hodnoty ADC pro suchý vzduch a ponoření do vody.",
+    "calibration_en": "Calibrate dry-air and water ADC endpoints.",
+    "description_cs": "Nekorodující kapacitní měření vlhkosti půdy (0–100 %).",
+    "description_en": "Corrosion-resistant capacitive soil moisture sensor (0-100%)."
+  },
+  {
+    "id": "water_level_analog",
+    "name": "Hladinový senzor vody (analogový)",
+    "category": "soil_water",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "water_lvl"
+    ],
+    "metricDetails": [
+      {
+        "key": "water_lvl",
+        "unit": "%",
+        "label_cs": "Hladina vody",
+        "label_en": "Water Level",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_water_lvl",
+    "docsUrl": "https://lastminuteengineers.com/water-level-sensor-arduino-tutorial/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Analogové měření výšky hladiny vody v nádrži (0–100 %).",
+    "description_en": "Analog water tank level sensor (0-100%)."
+  },
+  {
+    "id": "water_flow_yfs201",
+    "name": "Průtokoměr vody YF-S201 (Hallův senzor)",
+    "category": "soil_water",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "flow_lpm"
+    ],
+    "metricDetails": [
+      {
+        "key": "flow_lpm",
+        "unit": "L/min",
+        "label_cs": "Průtok vody",
+        "label_en": "Water Flow",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      18
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_flow",
+    "docsUrl": "https://www.seeedstudio.com/Water-Flow-Sensor-YF-S201.html",
+    "calibration_cs": "Frekvence [Hz] = 7.5 × průtok [L/min].",
+    "calibration_en": "Frequency [Hz] = 7.5 * flow [L/min].",
+    "description_cs": "Hallův průtokoměr 1–30 L/min (pulzní výstup).",
+    "description_en": "Hall-effect water flow meter 1-30 L/min."
+  },
+  {
+    "id": "ph_analog",
+    "name": "Analogový pH senzor (BNC modul)",
+    "category": "soil_water",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "ph"
+    ],
+    "metricDetails": [
+      {
+        "key": "ph",
+        "unit": "pH",
+        "label_cs": "Kyselost pH",
+        "label_en": "pH",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ph",
+    "docsUrl": "https://wiki.dfrobot.com/PH_meter_SKU__SEN0161_",
+    "calibration_cs": "Vyžaduje 2-bodovou kalibraci v pufrech pH 4.0 a pH 7.0.",
+    "calibration_en": "Requires 2-point calibration in pH 4.0 and 7.0 buffers.",
+    "description_cs": "Měření pH vody / živného roztoku (0–14 pH).",
+    "description_en": "Water / hydroponic pH meter (0-14 pH)."
+  },
+  {
+    "id": "ec_tds_analog",
+    "name": "Senzor vodivosti EC / TDS (analogový)",
+    "category": "soil_water",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "ec_us"
+    ],
+    "metricDetails": [
+      {
+        "key": "ec_us",
+        "unit": "µS/cm",
+        "label_cs": "Vodivost EC/TDS",
+        "label_en": "Conductivity EC/TDS",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_ec_tds",
+    "docsUrl": "https://wiki.dfrobot.com/Gravity__Analog_TDS_Sensor___Meter_For_Arduino_SKU__SEN0244",
+    "calibration_cs": "Doporučena teplotní kompenzace (25 °C reference).",
+    "calibration_en": "Temperature compensation (25 C ref) recommended.",
+    "description_cs": "Měření celkových rozpuštěných látek (TDS / EC) ve vodě.",
+    "description_en": "Total Dissolved Solids (TDS / EC) water sensor."
+  },
+  {
+    "id": "ds18b20_waterproof",
+    "name": "Vodotěsná sonda DS18B20 (nerezová)",
+    "category": "soil_water",
+    "bus": "onewire",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "paulstoffregen/OneWire @ 2.3.8",
+      "milesburton/DallasTemperature @ 3.11.0"
+    ],
+    "driverFamily": "lib_ds18b20",
+    "docsUrl": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Vodotěsná nerezová 1-Wire sonda pro vodu a půdu (-55 až +125 °C).",
+    "description_en": "Waterproof stainless 1-Wire probe for water & soil (-55 to +125 C)."
+  },
+  {
+    "id": "hcsr04",
+    "name": "HC-SR04 (ultrazvuková vzdálenost)",
+    "category": "motion_dist",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin",
+      "echoPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "dist_cm"
+    ],
+    "metricDetails": [
+      {
+        "key": "dist_cm",
+        "unit": "cm",
+        "label_cs": "Vzdálenost",
+        "label_en": "Distance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_hcsr04",
+    "docsUrl": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+    "calibration_cs": "Pin ECHO dává 5 V — pro 3.3V desky použijte napěťový dělič!",
+    "calibration_en": "ECHO pin outputs 5V — use voltage divider on 3.3V boards!",
+    "description_cs": "Ultrazvukový dálkoměr 2–400 cm (TRIG + ECHO).",
+    "description_en": "Ultrasonic rangefinder 2-400 cm (TRIG + ECHO)."
+  },
+  {
+    "id": "vl53l0x",
+    "name": "ST VL53L0X (laserový ToF do 2 m)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x29",
+    "altAddresses": [
+      "0x29"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "dist_cm"
+    ],
+    "metricDetails": [
+      {
+        "key": "dist_cm",
+        "unit": "cm",
+        "label_cs": "Vzdálenost",
+        "label_en": "Distance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.6,
+      3.5
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 28,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit_VL53L0X @ 1.2.4"
+    ],
+    "driverFamily": "lib_vl53l0x",
+    "docsUrl": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Laserový Time-of-Flight dálkoměr 3–200 cm (I²C 0x29).",
+    "description_en": "Laser Time-of-Flight rangefinder 3-200 cm (I2C 0x29)."
+  },
+  {
+    "id": "vl53l1x",
+    "name": "ST VL53L1X (laserový ToF do 4 m)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x29",
+    "altAddresses": [
+      "0x29"
+    ],
+    "supportsMultiInstance": false,
+    "metrics": [
+      "dist_cm"
+    ],
+    "metricDetails": [
+      {
+        "key": "dist_cm",
+        "unit": "cm",
+        "label_cs": "Vzdálenost",
+        "label_en": "Distance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.6,
+      3.5
+    ],
+    "ramCostKb": 4,
+    "flashCostKb": 24,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "pololu/VL53L1X @ 1.3.1"
+    ],
+    "driverFamily": "lib_vl53l1x",
+    "docsUrl": "https://www.st.com/resource/en/datasheet/vl53l1x.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Laserový Time-of-Flight dálkoměr s dosahem až 400 cm.",
+    "description_en": "Laser Time-of-Flight rangefinder up to 400 cm."
+  },
+  {
+    "id": "pir_hc_sr501",
+    "name": "PIR HC-SR501 (detektor pohybu)",
+    "category": "motion_dist",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "motion"
+    ],
+    "metricDetails": [
+      {
+        "key": "motion",
+        "unit": "bool",
+        "label_cs": "Pohyb / přítomnost",
+        "label_en": "Motion / Presence",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      4.5,
+      20
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 30,
+    "libDeps": [],
+    "driverFamily": "builtin_digital_in",
+    "docsUrl": "https://www.mpja.com/download/31227sc.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Pasivní infračervený detektor pohybu (3.3V digitální výstup).",
+    "description_en": "Passive infrared motion detector (3.3V digital output)."
+  },
+  {
+    "id": "ld2410",
+    "name": "HLK-LD2410 (24 GHz mmWave radar)",
+    "category": "motion_dist",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "motion",
+      "dist_cm"
+    ],
+    "metricDetails": [
+      {
+        "key": "motion",
+        "unit": "bool",
+        "label_cs": "Pohyb / přítomnost",
+        "label_en": "Motion / Presence",
+        "apiSupported": true
+      },
+      {
+        "key": "dist_cm",
+        "unit": "cm",
+        "label_cs": "Vzdálenost",
+        "label_en": "Distance",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      12
+    ],
+    "voltageRange": [
+      3.3,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "ncmreynolds/ld2410 @ 0.1.4"
+    ],
+    "driverFamily": "lib_ld2410",
+    "docsUrl": "https://www.hlktech.net/index.php?id=988",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "24 GHz radar detekující i statickou lidskou přítomnost (UART 256000).",
+    "description_en": "24 GHz mmWave radar detecting static human presence (UART)."
+  },
+  {
+    "id": "mpu6050",
+    "name": "InvenSense MPU6050 (6-osé IMU)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x68",
+    "altAddresses": [
+      "0x68",
+      "0x69"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "accel_g",
+      "t"
+    ],
+    "metricDetails": [
+      {
+        "key": "accel_g",
+        "unit": "g",
+        "label_cs": "Zrychlení (IMU)",
+        "label_en": "Acceleration (IMU)",
+        "apiSupported": true
+      },
+      {
+        "key": "t",
+        "unit": "°C",
+        "label_cs": "Teplota",
+        "label_en": "Temperature",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit MPU6050 @ 2.2.6"
+    ],
+    "driverFamily": "lib_mpu6050",
+    "docsUrl": "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "3-osý akcelerometr + gyroskop (I²C 0x68 / 0x69).",
+    "description_en": "3-axis accelerometer + gyroscope (I2C 0x68 / 0x69)."
+  },
+  {
+    "id": "mpu9250",
+    "name": "InvenSense MPU9250 (9-osé IMU)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x68",
+    "altAddresses": [
+      "0x68",
+      "0x69"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "accel_g"
+    ],
+    "metricDetails": [
+      {
+        "key": "accel_g",
+        "unit": "g",
+        "label_cs": "Zrychlení (IMU)",
+        "label_en": "Acceleration (IMU)",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.4,
+      3.6
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 18,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "hideakitai/MPU9250 @ 0.4.8"
+    ],
+    "driverFamily": "lib_mpu9250",
+    "docsUrl": "https://invensense.tdk.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "9-osý akcelerometr, gyroskop a magnetometr.",
+    "description_en": "9-axis accelerometer, gyroscope, and magnetometer."
+  },
+  {
+    "id": "bmi160",
+    "name": "Bosch BMI160 (6-osé IMU)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x69",
+    "altAddresses": [
+      "0x68",
+      "0x69"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "accel_g"
+    ],
+    "metricDetails": [
+      {
+        "key": "accel_g",
+        "unit": "g",
+        "label_cs": "Zrychlení (IMU)",
+        "label_en": "Acceleration (IMU)",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_imu_i2c",
+    "docsUrl": "https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi160/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Nízkoenergetický 6-osý akcelerometr + gyroskop (I²C).",
+    "description_en": "Low-power 6-axis accelerometer + gyroscope (I2C)."
+  },
+  {
+    "id": "lis3dh",
+    "name": "ST LIS3DH (3-osý akcelerometr)",
+    "category": "motion_dist",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x18",
+    "altAddresses": [
+      "0x18",
+      "0x19"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "accel_g"
+    ],
+    "metricDetails": [
+      {
+        "key": "accel_g",
+        "unit": "g",
+        "label_cs": "Zrychlení (IMU)",
+        "label_en": "Acceleration (IMU)",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      1.7,
+      3.6
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit LIS3DH @ 1.3.0"
+    ],
+    "driverFamily": "lib_lis3dh",
+    "docsUrl": "https://www.st.com/resource/en/datasheet/lis3dh.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Ultra-nízkoenergetický 3-osý akcelerometr (0x18 / 0x19).",
+    "description_en": "Ultra-low-power 3-axis accelerometer (0x18 / 0x19)."
+  },
+  {
+    "id": "ina219",
+    "name": "TI INA219 (DC napětí + proud + výkon)",
+    "category": "electrical",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40",
+      "0x41",
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v",
+      "current_a",
+      "power_w"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      },
+      {
+        "key": "current_a",
+        "unit": "A",
+        "label_cs": "Proud",
+        "label_en": "Current",
+        "apiSupported": true
+      },
+      {
+        "key": "power_w",
+        "unit": "W",
+        "label_cs": "Výkon",
+        "label_en": "Power",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit INA219 @ 1.2.3"
+    ],
+    "driverFamily": "lib_ina219",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Měření DC napětí (do 26 V), proudu a výkonu (až 16 I²C adres).",
+    "description_en": "DC bus voltage (up to 26V), current, and power monitor."
+  },
+  {
+    "id": "ina226",
+    "name": "TI INA226 (přesný 36V DC monitor)",
+    "category": "electrical",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40",
+      "0x41",
+      "0x44",
+      "0x45"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v",
+      "current_a",
+      "power_w"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      },
+      {
+        "key": "current_a",
+        "unit": "A",
+        "label_cs": "Proud",
+        "label_en": "Current",
+        "apiSupported": true
+      },
+      {
+        "key": "power_w",
+        "unit": "W",
+        "label_cs": "Výkon",
+        "label_en": "Power",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.7,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "robtillaart/INA226 @ ^0.6.0"
+    ],
+    "driverFamily": "lib_ina226",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "16-bitový DC monitor napětí (do 36 V) a obousměrného proudu.",
+    "description_en": "16-bit DC monitor up to 36V with bidirectional current."
+  },
+  {
+    "id": "ina3221",
+    "name": "TI INA3221 (3-kanálový DC monitor)",
+    "category": "electrical",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x40",
+    "altAddresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v",
+      "current_a"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      },
+      {
+        "key": "current_a",
+        "unit": "A",
+        "label_cs": "Proud",
+        "label_en": "Current",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2.7,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 12,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit INA3221 Library @ 1.0.1"
+    ],
+    "driverFamily": "lib_ina3221",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/ina3221.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "3-kanálový senzor napětí a proudu pro solární/bateriové větve.",
+    "description_en": "3-channel voltage & current monitor for solar/battery rails."
+  },
+  {
+    "id": "acs712",
+    "name": "Allegro ACS712 (Hallův proudový senzor)",
+    "category": "electrical",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "current_a"
+    ],
+    "metricDetails": [
+      {
+        "key": "current_a",
+        "unit": "A",
+        "label_cs": "Proud",
+        "label_en": "Current",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      5,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_acs712",
+    "docsUrl": "https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf",
+    "calibration_cs": "Výstup 2.5 V @ 0 A (185/100/66 mV/A dle 5A/20A/30A verze).",
+    "calibration_en": "2.5V @ 0A (185/100/66 mV/A for 5A/20A/30A versions).",
+    "description_cs": "Galvanicky oddělené měření AC/DC proudu.",
+    "description_en": "Galvanically isolated AC/DC Hall current sensor."
+  },
+  {
+    "id": "pzem004t",
+    "name": "Peacefair PZEM-004T v3 (AC 230V elektroměr)",
+    "category": "electrical",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v",
+      "current_a",
+      "power_w",
+      "energy_kwh"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      },
+      {
+        "key": "current_a",
+        "unit": "A",
+        "label_cs": "Proud",
+        "label_en": "Current",
+        "apiSupported": true
+      },
+      {
+        "key": "power_w",
+        "unit": "W",
+        "label_cs": "Výkon",
+        "label_en": "Power",
+        "apiSupported": true
+      },
+      {
+        "key": "energy_kwh",
+        "unit": "kWh",
+        "label_cs": "Energie",
+        "label_en": "Energy",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "mandulaj/PZEM-004T-v30 @ 1.1.2"
+    ],
+    "driverFamily": "lib_pzem004t",
+    "docsUrl": "https://innovatorsguru.com/wp-content/uploads/2019/06/PZEM-004T-V3.0-Datasheet-User-Manual.pdf",
+    "calibration_cs": "POZOR: Pracuje se síťovým napětím 230 V AC! Dodržujte bezpečnou izolaci.",
+    "calibration_en": "WARNING: Mains 230V AC! Ensure proper electrical isolation.",
+    "description_cs": "Měření AC napětí, proudu, činného výkonu a spotřeby (kWh).",
+    "description_en": "AC mains voltage, current, active power, and energy (kWh)."
+  },
+  {
+    "id": "ads1115",
+    "name": "TI ADS1115 (16-bit 4ch I2C ADC)",
+    "category": "electrical",
+    "bus": "i2c",
+    "pinsNeeded": [],
+    "defaultAddress": "0x48",
+    "altAddresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      2,
+      5.5
+    ],
+    "ramCostKb": 2,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "adafruit/Adafruit ADS1X15 @ 2.5.0"
+    ],
+    "driverFamily": "lib_ads1115",
+    "docsUrl": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Přesný 16-bitový 4-kanálový ADC (ideální pro ESP8266 nebo přesná napětí).",
+    "description_en": "Precision 16-bit 4-channel ADC (ideal for ESP8266 or precision voltage)."
+  },
+  {
+    "id": "gnss_gps_nmea",
+    "name": "GNSS / GPS modul (NEO-6M / NEO-8M NMEA)",
+    "category": "interfaces",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "lat",
+      "lon"
+    ],
+    "metricDetails": [
+      {
+        "key": "lat",
+        "unit": "°",
+        "label_cs": "Zeměpisná šířka",
+        "label_en": "Latitude",
+        "apiSupported": true
+      },
+      {
+        "key": "lon",
+        "unit": "°",
+        "label_cs": "Zeměpisná délka",
+        "label_en": "Longitude",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 16,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "mikalhart/TinyGPSPlus @ 1.1.0"
+    ],
+    "driverFamily": "lib_tinygps",
+    "docsUrl": "https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_%28GPS.G6-HW-09005%29.pdf",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Příjem polohy a času ze satelitů GPS/GLONASS přes UART NMEA.",
+    "description_en": "GPS/GLONASS position and time over UART NMEA."
+  },
+  {
+    "id": "rs485_modbus_rtu",
+    "name": "RS485 / Modbus RTU průmyslový senzor",
+    "category": "interfaces",
+    "bus": "uart",
+    "pinsNeeded": [
+      "rxPin",
+      "txPin",
+      "dePin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "custom_val"
+    ],
+    "metricDetails": [
+      {
+        "key": "custom_val",
+        "unit": "unit",
+        "label_cs": "Vlastní veličina",
+        "label_en": "Custom Value",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3.3,
+      5
+    ],
+    "ramCostKb": 3,
+    "flashCostKb": 14,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [
+      "4-20ma/ModbusMaster @ 2.0.1"
+    ],
+    "driverFamily": "lib_modbus",
+    "docsUrl": "https://modbus.org/specs.php",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Čtení registrů průmyslových senzorů přes MAX485 (RX/TX/DE).",
+    "description_en": "Read industrial sensor registers via MAX485 (RX/TX/DE)."
+  },
+  {
+    "id": "pulse_counter",
+    "name": "Univerzální pulzní měřidlo (S0 / elektroměr / vodoměr)",
+    "category": "interfaces",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "pulses"
+    ],
+    "metricDetails": [
+      {
+        "key": "pulses",
+        "unit": "count",
+        "label_cs": "Počet pulzů",
+        "label_en": "Pulse Count",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 3,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_pulse",
+    "docsUrl": "https://en.wikipedia.org/wiki/S0-Interface",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Počítání pulzů na digitálním vstupu s přerušením.",
+    "description_en": "Interrupt-driven pulse counter for S0 meters."
+  },
+  {
+    "id": "analog_generic",
+    "name": "Univerzální analogový vstup (0–3.3V -> V)",
+    "category": "interfaces",
+    "bus": "analog",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "v"
+    ],
+    "metricDetails": [
+      {
+        "key": "v",
+        "unit": "V",
+        "label_cs": "Napětí",
+        "label_en": "Voltage",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_analog_v",
+    "docsUrl": "https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Přímé měření napětí na ADC pinu.",
+    "description_en": "Direct voltage reading on an ADC pin."
+  },
+  {
+    "id": "digital_input",
+    "name": "Univerzální digitální vstup (kontakt / spínač)",
+    "category": "interfaces",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "state"
+    ],
+    "metricDetails": [
+      {
+        "key": "state",
+        "unit": "bool",
+        "label_cs": "Digitální stav",
+        "label_en": "Digital State",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_digital_in",
+    "docsUrl": "https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Čtení binárního stavu (0/1) s interním pull-upem.",
+    "description_en": "Binary state reading (0/1) with internal pull-up."
+  },
+  {
+    "id": "custom_sensor",
+    "name": "Uživatelsky definovaný senzor (vlastní kód)",
+    "category": "interfaces",
+    "bus": "digital",
+    "pinsNeeded": [
+      "pin"
+    ],
+    "defaultAddress": null,
+    "altAddresses": [],
+    "supportsMultiInstance": true,
+    "metrics": [
+      "custom_val"
+    ],
+    "metricDetails": [
+      {
+        "key": "custom_val",
+        "unit": "unit",
+        "label_cs": "Vlastní veličina",
+        "label_en": "Custom Value",
+        "apiSupported": true
+      }
+    ],
+    "apiStatus": "full",
+    "supplyVoltage": [
+      3.3,
+      5
+    ],
+    "voltageRange": [
+      3,
+      5.5
+    ],
+    "ramCostKb": 1,
+    "flashCostKb": 2,
+    "minIntervalSec": 2,
+    "warmupSec": 0,
+    "libDeps": [],
+    "driverFamily": "builtin_custom",
+    "docsUrl": "https://skysensor.me/developers",
+    "calibration_cs": "Nevyžaduje speciální kalibraci.",
+    "calibration_en": "No special calibration required.",
+    "description_cs": "Šablona pro vlastní uživatelský senzor editovatelná v editoru kódu.",
+    "description_en": "Editable stub for a user-defined custom sensor."
+  }
+]

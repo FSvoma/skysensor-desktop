@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SkySensor Desktop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 data-i18n="appTitle">SkySensor Desktop</h1>
+      <p class="muted" data-i18n="appSubtitle">Jednoduchá správa stanice a nahrávání firmwaru</p>
+    </div>
+    <div class="lang-switch">
+      <button type="button" id="btn-lang-cs" class="btn btn-sm active">CS</button>
+      <button type="button" id="btn-lang-en" class="btn btn-sm">EN</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="connection" data-i18n="tabConnection">Připojení</button>
+    <button type="button" class="tab" data-tab="firmware" data-i18n="tabFirmware">Firmware Builder</button>
+    <button type="button" class="tab" data-tab="companion" data-i18n="tabCompanion">Údržba</button>
+  </nav>
+
+  <main class="content">
+    <!-- TAB 1 (DEFAULT): CONNECTION -->
+    <section id="panel-connection" class="panel active">
+      <div id="conn-banner" class="status-banner warn">
+        <span id="conn-banner-text" data-i18n="bannerNoToken">Chybí přístupový token — vložte jej níže a uložte.</span>
+        <button type="button" class="btn btn-sm" id="btn-conn-retry" data-i18n="connRetryBtn" hidden>Zkusit znovu</button>
+      </div>
+
+      <div class="panel-head">
+        <h2 data-i18n="connHeading">Připojení ke stanici</h2>
+        <span id="conn-badge" class="badge">Idle</span>
+      </div>
+
+      <div class="form">
+        <label>
+          <span data-i18n="connUrlLabel">Adresa stanice (HTTPS)</span>
+          <input id="inp-url" type="url" value="https://skysensor.me" placeholder="https://skysensor.me">
+        </label>
+        <label>
+          <span data-i18n="connTokenLabel">Přístupový token</span>
+          <input id="inp-token" type="password" data-i18n-placeholder="connTokenPlaceholder" autocomplete="off">
+        </label>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="btn-save-conn" data-i18n="connSaveBtn">Uložit připojení</button>
+          <button type="button" class="btn" id="btn-test-conn" data-i18n="connTestBtn">Ověřit spojení</button>
+          <button type="button" class="btn" id="btn-clear-conn" data-i18n="connClearBtn">Odhlásit / smazat token</button>
+        </div>
+        <p id="conn-status" class="muted"></p>
+      </div>
+
+      <div class="subcard updater-bar">
+        <div class="subcard-head">
+          <h3 data-i18n="updaterTitle">Aktualizace aplikace</h3>
+          <span id="upd-badge" class="badge">Idle</span>
+        </div>
+        <div class="row align-center">
+          <select id="sel-upd-channel" aria-label="Update channel">
+            <option value="stable" data-i18n="updaterChannelStable">Stabilní (doporučeno)</option>
+            <option value="beta" data-i18n="updaterChannelBeta">Testovací (Beta)</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="btn-upd-check" data-i18n="updaterCheckBtn">Zkontrolovat aktualizace</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-upd-download" hidden>Stáhnout</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-upd-install" hidden>Nainstalovat</button>
+        </div>
+        <p id="upd-status" class="muted"></p>
+      </div>
+
+      <div class="help-box">
+        <strong data-i18n="connHelpTitle">Kde získám přístupový token?</strong>
+        <p data-i18n="connHelpBody"></p>
+        <a href="https://skysensor.me/dashboard/device-settings" id="lnk-device-settings" data-i18n="connHelpLink">Otevřít Nastavení zařízení →</a>
+      </div>
+
+      <details class="raw-details">
+        <summary data-i18n="advToggle">Pokročilé / Technické detaily</summary>
+        <p class="muted">Token je šifrován pomocí Windows DPAPI / safeStorage a ukládá se pouze lokálně. Připojení probíhá výhradně přes HTTPS (bez mDNS).</p>
+      </details>
+    </section>
+
+    <!-- TAB 2: FIRMWARE BUILDER -->
+    <section id="panel-firmware" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="firmwareHeading">Firmware Builder</h2>
+          <p class="muted" data-i18n="firmwareDesc"></p>
+        </div>
+        <span id="fw-status-badge" class="badge">Idle</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>Výběr hardwaru</h3>
+            <span id="fw-validate-badge" class="badge">Idle</span>
+          </div>
+          <div class="row">
+            <input id="fw-manifest-file" type="file" accept=".json,application/json" hidden>
+            <button id="btn-fw-import-manifest" type="button" class="secondary">Importovat manifest (.json)</button>
+            <span id="fw-manifest-status" class="muted"></span>
+          </div>
+          <label>
+            <span>Deska</span>
+            <div class="combo-wrap">
+              <input id="fw-board-search" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fw-board-results" autocomplete="off" placeholder="Hledat desku (název, ID, MCU)…">
+              <input id="fw-board" type="hidden" value="">
+              <div id="fw-board-results" class="combo-list" role="listbox" hidden></div>
+            </div>
+            <span id="fw-board-selected" class="combo-selected muted"></span>
+          </label>
+          <label>
+            <span>Senzor</span>
+            <div class="combo-wrap">
+              <input id="fw-sensor-search" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fw-sensor-results" autocomplete="off" placeholder="Hledat senzor (název, ID, sběrnice)…">
+              <input id="fw-sensor" type="hidden" value="">
+              <div id="fw-sensor-results" class="combo-list" role="listbox" hidden></div>
+            </div>
+            <span id="fw-sensor-selected" class="combo-selected muted"></span>
+          </label>
+          <label id="fw-gpio-wrap" hidden>
+            <span>GPIO pin (pro digitální / 1-wire / analog senzor)</span>
+            <input id="fw-gpio-pin" type="number" min="0" max="48" step="1" placeholder="např. 26 nebo 32">
+            <span id="fw-gpio-hint" class="combo-selected muted"></span>
+          </label>
+          <label class="inline-check">
+            <input id="fw-custom-toggle" type="checkbox">
+            <span>Vlastní deska / senzor (Custom)</span>
+          </label>
+          <div id="fw-custom-fields" class="custom-box" hidden>
+            <input id="fw-custom-name" type="text" placeholder="Název (např. Moje ESP32 stanice)">
+            <input id="fw-custom-mcu" type="text" value="esp32dev / arduino" placeholder="MCU / framework (např. esp32dev / arduino)">
+            <input id="fw-custom-bus" type="text" value="I2C (SDA=21, SCL=22)" placeholder="Sběrnice / pin (I2C/SPI/UART/GPIO)">
+          </div>
+          <div class="row">
+            <label class="grow">
+              <span data-i18n="fwNodeIdLabel">ID modulu (node_id)</span>
+              <input id="fw-node-id" type="text" value="skysensor-node" placeholder="skysensor-node">
+            </label>
+            <label>
+              <span data-i18n="fwIntervalLabel">Interval (s)</span>
+              <input id="fw-interval" type="number" min="5" max="86400" step="1" value="60">
+            </label>
+          </div>
+          <label>
+            <span data-i18n="fwPowerSourceLabel">Napájení</span>
+            <select id="fw-power-source" aria-label="Power source">
+              <option value="mains" selected data-i18n="fwPowerMains">Síťové / USB napájení</option>
+              <option value="battery" data-i18n="fwPowerBattery">Baterie (úsporný spánek)</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fw-validate" data-i18n="firmwareValidateBtn">Ověřit výběr</button>
+            <button type="button" class="btn btn-sm" id="btn-fw-snippet" data-i18n="fwPreviewBtn">Zobrazit projekt</button>
+            <button type="button" class="btn btn-sm" id="btn-fw-status" data-i18n="firmwareStatusBtn">Stav</button>
+          </div>
+          <p id="fw-validate-summary" class="muted"></p>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3 data-i18n="fwTransportHeading">Připojení modulu a údaje</h3>
+            <span id="fw-transport-badge" class="badge">1</span>
+          </div>
+          <div id="fw-transports-list" class="transport-list" role="group" aria-label="Module transports"></div>
+
+          <div id="fw-cred-wifi" class="cred-group">
+            <div class="cred-title">Wi-Fi</div>
+            <div class="row">
+              <input id="fw-wifi-ssid" type="text" class="grow" placeholder="Wi-Fi SSID (volitelné)" autocomplete="off">
+              <input id="fw-wifi-pass" type="password" class="grow" placeholder="Wi-Fi heslo (volitelné)" autocomplete="off">
+            </div>
+            <label class="inline-check">
+              <input id="fw-wifi-hidden" type="checkbox">
+              <span data-i18n="fwWifiHiddenLabel">Skrytá Wi-Fi síť (hidden SSID)</span>
+            </label>
+            <div id="fw-wifi-hidden-opts" hidden>
+              <div class="row">
+                <input id="fw-wifi-channel" type="number" min="1" max="14" step="1" class="key-ver-inp" data-i18n-placeholder="fwWifiChannelPlaceholder" placeholder="Kanál 1–14 (volitelné)" autocomplete="off">
+                <input id="fw-wifi-bssid" type="text" class="grow" data-i18n-placeholder="fwWifiBssidPlaceholder" placeholder="BSSID AA:BB:CC:DD:EE:FF (volitelné)" autocomplete="off">
+              </div>
+              <small class="muted" data-i18n="fwWifiHiddenHint">Pro M5Stamp / ESP32 zrychlí připojení zadání kanálu nebo BSSID.</small>
+            </div>
+          </div>
+
+          <div id="fw-cred-https" class="cred-group">
+            <div class="cred-title">HTTPS API</div>
+            <input id="fw-api-key" type="password" placeholder="API klíč modulu (api_key / sks_...)" autocomplete="off">
+            <input id="fw-api-url" type="url" placeholder="https://skysensor.me/api/telemetrie (volitelné)">
+            <input id="fw-lan-api-url" type="url" placeholder="https://rpi-01.lan.skysensor.me:8445/api/telemetrie (LAN)" hidden>
+          </div>
+
+          <div id="fw-cred-hmac" class="cred-group" hidden>
+            <div class="cred-title">HMAC / Podepisování</div>
+            <div class="row">
+              <input id="fw-hmac-key" type="password" class="grow" placeholder="HMAC klíč (hmac_key_hex)" autocomplete="off">
+              <input id="fw-key-version" type="number" min="1" max="999" step="1" value="1" class="key-ver-inp" title="key_version" placeholder="ver">
+            </div>
+          </div>
+
+          <div id="fw-cred-mqtts" class="cred-group" hidden>
+            <div class="cred-title">MQTTS (TLS)</div>
+            <div class="row">
+              <input id="fw-mqtts-host" type="text" class="grow" placeholder="rpi-01.lan.skysensor.me">
+              <input id="fw-mqtts-port" type="number" min="1" max="65535" step="1" value="8883" class="key-ver-inp" placeholder="8883">
+            </div>
+            <div class="row">
+              <input id="fw-mqtts-user" type="text" class="grow" placeholder="MQTTS uživatel" autocomplete="off">
+              <input id="fw-mqtts-pass" type="password" class="grow" placeholder="MQTTS heslo" autocomplete="off">
+            </div>
+          </div>
+
+          <div id="fw-cred-espnow" class="cred-group" hidden>
+            <div class="cred-title">ESP-NOW Gateway</div>
+            <input id="fw-gateway-mac" type="text" placeholder="AA:BB:CC:DD:EE:FF (volitelné)">
+          </div>
+
+          <div id="fw-cred-uart" class="cred-group" hidden>
+            <div class="cred-title">USB-UART</div>
+            <select id="fw-uart-baud" aria-label="UART baud rate">
+              <option value="115200" selected>115200 baud (výchozí)</option>
+              <option value="9600">9600 baud</option>
+              <option value="57600">57600 baud</option>
+              <option value="230400">230400 baud</option>
+              <option value="921600">921600 baud</option>
+            </select>
+          </div>
+
+          <div id="fw-cred-lora" class="cred-group" hidden>
+            <div class="cred-title">LoRa 868 MHz (RFM95 SPI piny)</div>
+            <div class="row">
+              <input id="fw-lora-ss" type="number" min="0" max="48" step="1" class="grow" placeholder="SS/CS (5)">
+              <input id="fw-lora-rst" type="number" min="0" max="48" step="1" class="grow" placeholder="RST (14)">
+              <input id="fw-lora-dio0" type="number" min="0" max="48" step="1" class="grow" placeholder="DIO0 (2)">
+            </div>
+          </div>
+
+          <label class="inline-check">
+            <input id="fw-include-secrets" type="checkbox" checked>
+            <span data-i18n="fwIncludeSecretsLabel">Zapsat údaje při exportu do include/skysensor_credentials.h (neukládá se v aplikaci)</span>
+          </label>
+          <p id="fw-export-summary" class="muted"></p>
+        </div>
+
+        <div class="subcard span-2">
+          <div class="subcard-head">
+            <h3>Nahrání do desky</h3>
+            <span id="fw-tc-badge" class="badge">Idle</span>
+          </div>
+          <div class="row align-center">
+            <button type="button" class="btn btn-sm" id="btn-fw-tc-check" data-i18n="firmwareToolchainBtn">Zkontrolovat nástroje</button>
+            <button type="button" class="btn btn-sm" id="btn-fw-ports" data-i18n="firmwarePortsBtn">Najít USB porty</button>
+            <select id="fw-port" class="grow" aria-label="USB port"><option value="">— Vyberte USB port —</option></select>
+          </div>
+          <div class="row align-center">
+            <input id="fw-project-dir" type="text" class="grow" placeholder="C:\path\to\project (složka projektu)">
+            <button type="button" class="btn btn-sm" id="btn-fw-pick-dir" data-i18n="fwPickDirBtn">Vybrat složku…</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fw-export" data-i18n="fwExportBtn">Exportovat celý projekt</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fw-build" data-i18n="firmwareBuildBtn">Sestavit firmware</button>
+            <button type="button" class="btn btn-sm" id="btn-fw-flash" data-i18n="firmwareFlashBtn">Nahrát do desky</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fw-snippet-panel" class="log-box" hidden>
+        <div class="subcard-head">
+          <div class="row align-center">
+            <h3 data-i18n="fwBundleTitle">Generovaný projekt</h3>
+            <select id="fw-file-select" aria-label="Generated project file"></select>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" id="btn-fw-snippet-copy">Kopírovat</button>
+            <button type="button" class="btn btn-sm" id="btn-fw-snippet-dl">Stáhnout soubor</button>
+          </div>
+        </div>
+        <pre id="fw-snippet-out" class="output log-output"></pre>
+      </div>
+
+      <details class="raw-details">
+        <summary data-i18n="advToggle">Pokročilé / Technické detaily</summary>
+        <div class="log-box">
+          <div class="subcard-head">
+            <h3>Log sestavení / nahrávání</h3>
+            <button type="button" class="btn btn-sm" id="btn-fw-log-clear">Vyčistit</button>
+          </div>
+          <pre id="fw-log" class="output log-output">Ready.</pre>
+        </div>
+        <pre id="out-firmware" class="output"></pre>
+      </details>
+    </section>
+
+    <!-- TAB 3: MAINTENANCE (COMPANION) -->
+    <section id="panel-companion" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="companionHeading">Údržba a zálohy</h2>
+          <p class="muted" data-i18n="companionDesc"></p>
+        </div>
+        <span id="comp-diag-badge" class="badge">Idle</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="subcard span-2">
+          <div class="subcard-head">
+            <h3>Kontrola stanice</h3>
+            <button type="button" class="btn btn-sm" id="btn-comp-copy" hidden>Kopírovat výpis</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btn-comp-diag" data-i18n="companionDiagBtn">Zkontrolovat stanici</button>
+            <button type="button" class="btn btn-sm" id="btn-comp-status" data-i18n="companionStatusBtn">Stav</button>
+          </div>
+          <p id="comp-diag-summary" class="muted"></p>
+          <div id="comp-checks-panel" class="checks-list" hidden></div>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>Zálohy</h3>
+            <span id="comp-backup-badge" class="badge">Idle</span>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-comp-bak-export" data-i18n="companionBakExportBtn">Exportovat zálohu</button>
+            <button type="button" class="btn btn-sm" id="btn-comp-bak-verify" data-i18n="companionBakVerifyBtn">Ověřit zálohu</button>
+            <button type="button" class="btn btn-sm" id="btn-comp-bak-list">Seznam</button>
+          </div>
+          <p id="comp-backup-summary" class="muted"></p>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-head">
+            <h3>Licence</h3>
+            <span id="comp-lic-badge" class="badge">Idle</span>
+          </div>
+          <div class="row align-center">
+            <label class="btn btn-sm file-btn">
+              <span data-i18n="companionLicBtn">Vybrat soubor licence (.json)</span>
+              <input id="inp-lic-file" type="file" accept=".json,application/json" hidden>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-comp-lic-verify" data-i18n="companionLicVerifyBtn">Ověřit licenci</button>
+          </div>
+          <p id="comp-lic-summary" class="muted"></p>
+        </div>
+      </div>
+
+      <details class="raw-details">
+        <summary data-i18n="advToggle">Pokročilé / Technické detaily</summary>
+        <p class="muted">Zálohy používají šifrování AES-256-GCM s kontrolou integrity SHA-256. Licence jsou ověřovány podpisem Ed25519.</p>
+        <div class="row">
+          <button type="button" class="btn btn-sm" id="btn-comp-bak-cats" data-i18n="companionBackupBtn">Kategorie záloh</button>
+          <input id="inp-lic-device" type="text" placeholder="Device ID (volitelné)" class="grow">
+        </div>
+        <pre id="out-companion" class="output"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

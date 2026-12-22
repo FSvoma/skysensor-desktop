@@ -1,0 +1,838 @@
+{
+  "generatedAt": "2026-12-06T16:30:50.998Z",
+  "toolchain": "PlatformIO Core, version 6.2.0",
+  "summary": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "boardsCatalogCount": 49,
+    "sensorsCatalogCount": 84,
+    "transportsCatalogCount": 7
+  },
+  "results": [
+    {
+      "name": "M5StickC ENV II (BLE v2 + Cloudflare HTTPS)",
+      "boardId": "m5stickc_env2",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "m5stick-c",
+      "sensors": [
+        "sht30",
+        "bmp280"
+      ],
+      "transports": [
+        "ble",
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 4,
+      "ramText": "18.9% (used 62088 bytes from 327680 bytes)",
+      "flashText": "55.3% (used 1739525 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "M5StickC ENV II (MQTTS TLS)",
+      "boardId": "m5stickc_env2",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "m5stick-c",
+      "sensors": [
+        "sht30",
+        "bmp280"
+      ],
+      "transports": [
+        "mqtts"
+      ],
+      "libDeps": [
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.7,
+      "ramText": "14.8% (used 48536 bytes from 327680 bytes)",
+      "flashText": "30.3% (used 952829 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ATOM Matrix ENV II (ESP-NOW)",
+      "boardId": "m5atom_matrix",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "m5stack-atom",
+      "sensors": [
+        "sht30",
+        "bmp280"
+      ],
+      "transports": [
+        "esp_now"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.2,
+      "ramText": "13.4% (used 43952 bytes from 327680 bytes)",
+      "flashText": "24.1% (used 757185 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ESP8266 D1 Mini DHT11 (MQTTS TLS)",
+      "boardId": "esp8266_d1_mini",
+      "family": "esp8266",
+      "mode": "standalone",
+      "pioPlatform": "espressif8266@4.2.1",
+      "pioBoard": "d1_mini",
+      "sensors": [
+        "dht11"
+      ],
+      "transports": [
+        "mqtts"
+      ],
+      "libDeps": [
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 2.5,
+      "ramText": "36.1% (used 29600 bytes from 81920 bytes)",
+      "flashText": "37.6% (used 392287 bytes from 1044464 bytes)"
+    },
+    {
+      "name": "ESP32 DevKit (2x SHT30 + BME280 + BH1750 + INA219, HTTPS+MQTTS)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sht30",
+        "sht30",
+        "bme280",
+        "bh1750",
+        "ina219"
+      ],
+      "transports": [
+        "cloudflare_https",
+        "mqtts"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit BME280 Library @ 2.2.4",
+        "claws/BH1750 @ 1.3.0",
+        "adafruit/Adafruit INA219 @ 1.2.3",
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.3,
+      "ramText": "15.1% (used 49496 bytes from 327680 bytes)",
+      "flashText": "31.5% (used 989473 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ESP32-S3 DevKit (SHT40 + BMP390 + ENS160 + HC-SR04 + Soil, BLE+HTTPS)",
+      "boardId": "esp32_s3_devkit",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32-s3-devkitc-1",
+      "sensors": [
+        "sht40",
+        "bmp390",
+        "ens160",
+        "hcsr04",
+        "soil_capacitive"
+      ],
+      "transports": [
+        "ble",
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit BMP3XX Library @ 2.1.6",
+        "sparkfun/SparkFun Indoor Air Quality Sensor - ENS160 @ 1.1.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.5,
+      "ramText": "21.3% (used 69652 bytes from 327680 bytes)",
+      "flashText": "48.1% (used 1512109 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ESP32-C3 DevKit (AHT20 + TMP117 + Anemometer + Rain Gauge, MQTTS)",
+      "boardId": "esp32_c3_devkitm",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32-c3-devkitm-1",
+      "sensors": [
+        "aht20",
+        "tmp117",
+        "anemometer_pulse",
+        "rain_gauge_tipping"
+      ],
+      "transports": [
+        "mqtts"
+      ],
+      "libDeps": [
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "12.9% (used 42404 bytes from 327680 bytes)",
+      "flashText": "29.6% (used 929980 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ESP32-S2 Saola (PMS5003 UART, Cloudflare HTTPS)",
+      "boardId": "esp32_s2_saola",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32-s2-saola-1",
+      "sensors": [
+        "pms5003"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "13.0% (used 42620 bytes from 327680 bytes)",
+      "flashText": "27.8% (used 874790 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "ESP8266 NodeMCU (DS18B20 + SHT40, Cloudflare HTTPS)",
+      "boardId": "esp8266_nodemcu",
+      "family": "esp8266",
+      "mode": "standalone",
+      "pioPlatform": "espressif8266@4.2.1",
+      "pioBoard": "nodemcuv2",
+      "sensors": [
+        "ds18b20",
+        "sht40"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "paulstoffregen/OneWire @ 2.3.8",
+        "milesburton/DallasTemperature @ 3.11.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 1.9,
+      "ramText": "36.4% (used 29800 bytes from 81920 bytes)",
+      "flashText": "38.4% (used 401011 bytes from 1044464 bytes)"
+    },
+    {
+      "name": "ESP-01S 1MB Flash (AHT10, MQTTS)",
+      "boardId": "esp8266_esp01",
+      "family": "esp8266",
+      "mode": "standalone",
+      "pioPlatform": "espressif8266@4.2.1",
+      "pioBoard": "esp01_1m",
+      "sensors": [
+        "aht10"
+      ],
+      "transports": [
+        "mqtts"
+      ],
+      "libDeps": [
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 1.8,
+      "ramText": "36.6% (used 30012 bytes from 81920 bytes)",
+      "flashText": "51.8% (used 394767 bytes from 761840 bytes)"
+    },
+    {
+      "name": "LilyGO T-Beam (BME280 + LoRa 868 MHz)",
+      "boardId": "lilygo_t_beam",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "ttgo-t-beam",
+      "sensors": [
+        "bme280"
+      ],
+      "transports": [
+        "lora"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit BME280 Library @ 2.2.4",
+        "sandeepmistry/LoRa @ 0.8.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.8,
+      "ramText": "1.7% (used 22188 bytes from 1310720 bytes)",
+      "flashText": "10.7% (used 336689 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Seeed XIAO ESP32S3 (DHT22 + LTR390 + ADS1115, BLE+MQTTS)",
+      "boardId": "xiao_esp32s3",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "seeed_xiao_esp32s3",
+      "sensors": [
+        "dht22",
+        "ltr390",
+        "ads1115"
+      ],
+      "transports": [
+        "ble",
+        "mqtts"
+      ],
+      "libDeps": [
+        "adafruit/DHT sensor library @ 1.4.6",
+        "adafruit/Adafruit LTR390 Library @ ^1.1.2",
+        "adafruit/Adafruit ADS1X15 @ 2.5.0",
+        "knolleary/PubSubClient @ 2.8"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 6,
+      "ramText": "21.0% (used 68748 bytes from 327680 bytes)",
+      "flashText": "46.7% (used 1467493 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "M5Stack Core2 (SCD30 + VL53L0X + MPU6050, Cloudflare HTTPS)",
+      "boardId": "m5stack_core2",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "m5stack-core2",
+      "sensors": [
+        "scd30",
+        "vl53l0x",
+        "mpu6050"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit SCD30 @ 1.0.11",
+        "adafruit/Adafruit_VL53L0X @ 1.2.4",
+        "adafruit/Adafruit MPU6050 @ 2.2.6"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.6,
+      "ramText": "1.1% (used 50508 bytes from 4521984 bytes)",
+      "flashText": "32.1% (used 1010649 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Arduino Uno R3 AVR (SHT30 + HC-SR04, USB-UART)",
+      "boardId": "arduino_uno",
+      "family": "avr",
+      "mode": "standalone",
+      "pioPlatform": "atmelavr@5.1.0",
+      "pioBoard": "uno",
+      "sensors": [
+        "sht30",
+        "hcsr04"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 1.2,
+      "ramText": "49.5% (used 1014 bytes from 2048 bytes)",
+      "flashText": "44.9% (used 14494 bytes from 32256 bytes)"
+    },
+    {
+      "name": "Drivers Batch A: Pressure & Temp I2C (SHT20 + BME680 + DPS310 + LPS22HB)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sht20",
+        "bme680",
+        "dps310",
+        "lps22hb"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit BME680 Library @ 2.0.5",
+        "adafruit/Adafruit DPS310 @ 1.1.5",
+        "adafruit/Adafruit LPS2X @ 2.0.6"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.3,
+      "ramText": "15.1% (used 49488 bytes from 327680 bytes)",
+      "flashText": "31.4% (used 987585 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch B: Barometers & Air I2C (BMP180 + MS5611 + SGP30 + CCS811 + SCD40)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "bmp180",
+        "ms5611",
+        "sgp30",
+        "ccs811",
+        "scd40"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit BMP085 Library @ 1.2.4",
+        "robtillaart/MS5611 @ ^0.4.0",
+        "adafruit/Adafruit SGP30 Sensor @ 2.0.3",
+        "adafruit/Adafruit CCS811 Library @ 1.1.3",
+        "sensirion/Sensirion I2C SCD4x @ 0.4.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.6,
+      "ramText": "15.0% (used 49264 bytes from 327680 bytes)",
+      "flashText": "31.0% (used 974677 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch C: Air VOC & PM I2C (SGP40 + SPS30 + VEML7700 + TSL2561 + TSL2591)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sgp40",
+        "sps30",
+        "veml7700",
+        "tsl2561",
+        "tsl2591"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "adafruit/Adafruit SGP40 Sensor @ 1.1.4",
+        "sensirion/Sensirion I2C SPS30 @ 1.0.0",
+        "adafruit/Adafruit VEML7700 Library @ 2.1.6",
+        "adafruit/Adafruit TSL2561 @ 1.1.2",
+        "adafruit/Adafruit TSL2591 Library @ 1.4.5"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 6.3,
+      "ramText": "15.1% (used 49488 bytes from 327680 bytes)",
+      "flashText": "31.3% (used 984313 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch D: SGP41 + VEML6075 + VL53L1X + LIS3DH + INA226",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sgp41",
+        "veml6075",
+        "vl53l1x",
+        "lis3dh",
+        "ina226"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "sensirion/Sensirion I2C SGP41 @ 1.0.0",
+        "adafruit/Adafruit VEML6075 Library @ ^2.1.0",
+        "pololu/VL53L1X @ 1.3.1",
+        "adafruit/Adafruit LIS3DH @ 1.3.0",
+        "robtillaart/INA226 @ ^0.6.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 6.4,
+      "ramText": "15.1% (used 49388 bytes from 327680 bytes)",
+      "flashText": "31.3% (used 985413 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch E: IMU & Electrical I2C (MPU9250 + BMI160 + INA3221)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "mpu9250",
+        "bmi160",
+        "ina3221"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "hideakitai/MPU9250 @ 0.4.8",
+        "adafruit/Adafruit INA3221 Library @ 1.0.1"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 4.5,
+      "ramText": "15.1% (used 49460 bytes from 327680 bytes)",
+      "flashText": "31.4% (used 987781 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch F: Analog Sensors (TMP36 + LM35 + MQ2 + LDR + WindVane + Solar + WaterLvl)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "tmp36",
+        "lm35",
+        "mq2",
+        "ldr_analog",
+        "wind_vane_analog",
+        "solar_pyranometer",
+        "water_level_analog"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "14.9% (used 48952 bytes from 327680 bytes)",
+      "flashText": "30.4% (used 955009 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch G: Analog & Digital (pH + EC/TDS + ACS712 + AnalogGeneric + RainDet + Flow + Pulse + Custom)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "ph_analog",
+        "ec_tds_analog",
+        "acs712",
+        "analog_generic",
+        "rain_detector",
+        "water_flow_yfs201",
+        "pulse_counter",
+        "custom_sensor"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "15.1% (used 49456 bytes from 327680 bytes)",
+      "flashText": "30.5% (used 957897 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch H: UART Air & Radar (MH-Z19B + Senseair S8 + SDS011)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "mhz19b"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "14.9% (used 48784 bytes from 327680 bytes)",
+      "flashText": "30.1% (used 946813 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch I: UART Senseair S8 + LD2410",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "senseair_s8"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.4,
+      "ramText": "14.9% (used 48784 bytes from 327680 bytes)",
+      "flashText": "30.1% (used 946569 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch J: UART SDS011",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sds011"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.5,
+      "ramText": "14.9% (used 48784 bytes from 327680 bytes)",
+      "flashText": "30.1% (used 946781 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch K: UART LD2410 mmWave Radar",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "ld2410"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "ncmreynolds/ld2410 @ 0.1.4"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.6,
+      "ramText": "15.0% (used 49160 bytes from 327680 bytes)",
+      "flashText": "30.2% (used 950797 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch L: UART PZEM-004T AC Meter",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "pzem004t"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "mandulaj/PZEM-004T-v30 @ 1.1.2"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.6,
+      "ramText": "14.9% (used 48864 bytes from 327680 bytes)",
+      "flashText": "30.2% (used 948933 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch M: UART GNSS/GPS NMEA",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "gnss_gps_nmea"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "mikalhart/TinyGPSPlus @ 1.1.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.6,
+      "ramText": "15.0% (used 49016 bytes from 327680 bytes)",
+      "flashText": "30.2% (used 948649 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "Drivers Batch N: UART RS485 Modbus RTU",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "standalone",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "rs485_modbus_rtu"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [
+        "4-20ma/ModbusMaster @ 2.0.1"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 3.5,
+      "ramText": "15.0% (used 49088 bytes from 327680 bytes)",
+      "flashText": "30.2% (used 950297 bytes from 3145728 bytes)"
+    },
+    {
+      "name": "STM32 Blue Pill F103C8T6 (SHT30 + BMP280, USB-UART)",
+      "boardId": "stm32_bluepill",
+      "family": "stm32",
+      "mode": "standalone",
+      "pioPlatform": "ststm32@20.1.0",
+      "pioBoard": "bluepill_f103c8",
+      "sensors": [
+        "sht30",
+        "bmp280"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 139.5,
+      "ramText": "7.5% (used 1532 bytes from 20480 bytes)",
+      "flashText": "47.8% (used 31320 bytes from 65536 bytes)"
+    },
+    {
+      "name": "Seeed XIAO SAMD21 (SHT40 + TMP117, USB-UART)",
+      "boardId": "xiao_samd21",
+      "family": "samd",
+      "mode": "standalone",
+      "pioPlatform": "atmelsam",
+      "pioBoard": "seeed_xiao",
+      "sensors": [
+        "sht40",
+        "tmp117"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 131.6,
+      "ramText": "10.2% (used 3352 bytes from 32768 bytes)",
+      "flashText": "13.4% (used 35236 bytes from 262144 bytes)"
+    },
+    {
+      "name": "Arduino Uno R4 Minima RA4M1 (SHT30 + BH1750, USB-UART)",
+      "boardId": "arduino_uno_r4_minima",
+      "family": "renesas",
+      "mode": "standalone",
+      "pioPlatform": "renesas-ra",
+      "pioBoard": "uno_r4_minima",
+      "sensors": [
+        "sht30",
+        "bh1750"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [
+        "claws/BH1750 @ 1.3.0"
+      ],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 130.4,
+      "ramText": "12.5% (used 4092 bytes from 32768 bytes)",
+      "flashText": "20.3% (used 53108 bytes from 262144 bytes)"
+    },
+    {
+      "name": "Raspberry Pi Pico RP2040 (SHT30 + BMP280, USB-UART)",
+      "boardId": "rpi_pico",
+      "family": "rp2040",
+      "mode": "standalone",
+      "pioPlatform": "https://github.com/maxgerhardt/platform-raspberrypi.git",
+      "pioBoard": "rpipico",
+      "sensors": [
+        "sht30",
+        "bmp280"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 130.9,
+      "ramText": "3.3% (used 8608 bytes from 262144 bytes)",
+      "flashText": "2.1% (used 44312 bytes from 2093056 bytes)"
+    },
+    {
+      "name": "Integration Mode: ESP32 DevKit (skysensor_integration.h)",
+      "boardId": "esp32_devkit_v1",
+      "family": "esp32",
+      "mode": "integration",
+      "pioPlatform": "espressif32@6.13.0",
+      "pioBoard": "esp32dev",
+      "sensors": [
+        "sht30"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 5.1,
+      "ramText": "8.3% (used 27280 bytes from 327680 bytes)",
+      "flashText": "43.6% (used 572025 bytes from 1310720 bytes)"
+    },
+    {
+      "name": "Integration Mode: ESP8266 D1 Mini (skysensor_integration.h)",
+      "boardId": "esp8266_d1_mini",
+      "family": "esp8266",
+      "mode": "integration",
+      "pioPlatform": "espressif8266@4.2.1",
+      "pioBoard": "d1_mini",
+      "sensors": [
+        "dht11"
+      ],
+      "transports": [
+        "cloudflare_https"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 2.9,
+      "ramText": "35.2% (used 28868 bytes from 81920 bytes)",
+      "flashText": "37.5% (used 391783 bytes from 1044464 bytes)"
+    },
+    {
+      "name": "Integration Mode: Arduino Uno AVR (skysensor_integration.h)",
+      "boardId": "arduino_uno",
+      "family": "avr",
+      "mode": "integration",
+      "pioPlatform": "atmelavr@5.1.0",
+      "pioBoard": "uno",
+      "sensors": [
+        "sht30"
+      ],
+      "transports": [
+        "usb_uart"
+      ],
+      "libDeps": [],
+      "ok": true,
+      "exitCode": 0,
+      "durationSec": 2.1,
+      "ramText": "21.8% (used 446 bytes from 2048 bytes)",
+      "flashText": "18.0% (used 5810 bytes from 32256 bytes)"
+    }
+  ]
+}
