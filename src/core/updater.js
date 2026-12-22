@@ -188,8 +188,10 @@ class DesktopUpdater extends EventEmitter {
     this.autoUpdater = null;
     this._githubCandidate = null;
     this.downloadedPath = null;
+    this._downloading = false;
     this.state = {
       status: "idle", // idle | checking | available | not_available | downloading | downloaded | offline | error
+      phase: "IDLE", // IDLE | CHECKING | UPDATE_AVAILABLE | PREPARING_DOWNLOAD | DOWNLOADING | VERIFYING | DOWNLOAD_COMPLETE | INSTALLING | RESTART_REQUIRED | ERROR
       channel: this._loadChannel(),
       currentVersion: this.currentVersion,
       availableVersion: null,
@@ -197,6 +199,9 @@ class DesktopUpdater extends EventEmitter {
       downloadUrl: null,
       assetName: null,
       assetSize: 0,
+      downloadedBytes: 0,
+      totalBytes: 0,
+      speedBps: 0,
       downloadedPath: null,
       releaseNotes: "",
       progressPct: 0,
@@ -297,7 +302,9 @@ class DesktopUpdater extends EventEmitter {
   _applyError(err) {
     const parsed = this._formatError(err);
     this.state.status = parsed.status;
+    this.state.phase = parsed.status === "offline" ? "ERROR" : (parsed.status === "error" ? "ERROR" : this.state.phase);
     this.state.error = parsed.message;
+    this.state.speedBps = 0;
     return parsed;
   }
 
@@ -367,21 +374,31 @@ class DesktopUpdater extends EventEmitter {
       this._githubCandidate = candidate;
       if (candidate) {
         this.state.status = "available";
+        this.state.phase = "UPDATE_AVAILABLE";
         this.state.availableVersion = candidate.version;
         this.state.releaseUrl = candidate.htmlUrl;
         this.state.downloadUrl = candidate.downloadUrl;
         this.state.assetName = candidate.assetName;
         this.state.assetSize = candidate.assetSize;
+        this.state.downloadedBytes = 0;
+        this.state.totalBytes = candidate.assetSize || 0;
+        this.state.speedBps = 0;
+        this.state.progressPct = 0;
         this.state.releaseNotes = candidate.releaseNotes;
         this.state.deferred = false;
         this.state.error = null;
       } else {
         this.state.status = "not_available";
+        this.state.phase = "IDLE";
         this.state.availableVersion = null;
         this.state.releaseUrl = null;
         this.state.downloadUrl = null;
         this.state.assetName = null;
         this.state.assetSize = 0;
+        this.state.downloadedBytes = 0;
+        this.state.totalBytes = 0;
+        this.state.speedBps = 0;
+        this.state.progressPct = 0;
         this.state.releaseNotes = "";
         this.state.error = null;
       }
@@ -430,16 +447,33 @@ class DesktopUpdater extends EventEmitter {
 
   async downloadUpdate() {
     if (this.busy) return { ok: false, error: `Cannot download update during ${this.busyReason}` };
-    if (this.state.status !== "available") {
+    if (this._downloading) {
+      return { ok: false, code: "DOWNLOAD_IN_PROGRESS", error: "Download is already in progress." };
+    }
+    if (this.state.status !== "available" && !(this.state.status === "error" && this.state.downloadUrl)) {
       return { ok: false, error: "No update available to download." };
     }
     if (!this.autoUpdater) {
       if (!this.state.downloadUrl || !this._fetchImpl) {
         return { ok: false, error: "No downloadable installer asset found for this release." };
       }
+      this._downloading = true;
       this.state.status = "downloading";
+      this.state.phase = "PREPARING_DOWNLOAD";
       this.state.progressPct = 0;
+      this.state.downloadedBytes = 0;
+      this.state.totalBytes = Number(this.state.assetSize || 0);
+      this.state.speedBps = 0;
+      this.state.error = null;
+      this._log("download_prepare", this.state.downloadUrl);
       this._emitState();
+
+      const outDir = path.join(this.userDataDir, "updates");
+      const safeName = path.basename(this.state.assetName || `SkySensor-Desktop-${this.state.availableVersion}.exe`);
+      const dest = path.join(outDir, safeName);
+      const tmpDest = `${dest}.part`;
+      let writer = null;
+
       try {
         const res = await this._fetchImpl(this.state.downloadUrl, {
           headers: { "User-Agent": `SkySensor-Desktop/${this.currentVersion}` },
@@ -447,39 +481,108 @@ class DesktopUpdater extends EventEmitter {
         if (!res || !res.ok) {
           throw new Error(`Download failed with HTTP ${res?.status || 0}.`);
         }
-        const buf = Buffer.from(await res.arrayBuffer());
-        if (buf.length < 1024 || buf[0] !== 0x4D || buf[1] !== 0x5A) {
+        const hdrLen = Number(res.headers?.get?.("content-length") || 0);
+        const totalBytes = hdrLen > 0 ? hdrLen : Number(this.state.assetSize || 0);
+        fs.mkdirSync(outDir, { recursive: true });
+        this.state.phase = "DOWNLOADING";
+        this.state.totalBytes = totalBytes;
+        this.state.downloadedBytes = 0;
+        const startedAt = Date.now();
+        let lastEmitAt = 0;
+        let lastEmitPct = -1;
+        let received = 0;
+        let firstTwo = null;
+
+        if (res.body && typeof res.body.getReader === "function") {
+          writer = fs.createWriteStream(tmpDest);
+          const reader = res.body.getReader();
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (!value || value.length === 0) continue;
+            const chunk = Buffer.from(value.buffer, value.byteOffset, value.byteLength);
+            if (!firstTwo) {
+              firstTwo = Buffer.from(chunk.subarray(0, 2));
+            }
+            if (!writer.write(chunk)) {
+              await new Promise((r) => writer.once("drain", r));
+            }
+            received += chunk.length;
+            const elapsedS = Math.max(0.05, (Date.now() - startedAt) / 1000);
+            const pct = totalBytes > 0 ? Math.min(99, Math.round((received / totalBytes) * 100)) : 0;
+            const now = Date.now();
+            if ((now - lastEmitAt) >= 120 || pct !== lastEmitPct) {
+              lastEmitAt = now;
+              lastEmitPct = pct;
+              this.state.downloadedBytes = received;
+              this.state.totalBytes = totalBytes;
+              this.state.progressPct = pct;
+              this.state.speedBps = Math.round(received / elapsedS);
+              this._emitState();
+            }
+          }
+          await new Promise((resolve, reject) => {
+            writer.end((err) => (err ? reject(err) : resolve()));
+          });
+          writer = null;
+        } else {
+          const buf = Buffer.from(await res.arrayBuffer());
+          received = buf.length;
+          firstTwo = buf.subarray(0, 2);
+          fs.writeFileSync(tmpDest, buf);
+          this.state.downloadedBytes = received;
+          this.state.totalBytes = totalBytes || received;
+          this.state.progressPct = 99;
+          this.state.speedBps = Math.round(received / Math.max(0.05, (Date.now() - startedAt) / 1000));
+          this._emitState();
+        }
+
+        if (received < 1024 || !firstTwo || firstTwo[0] !== 0x4D || firstTwo[1] !== 0x5A) {
           throw new Error("Downloaded update file is not a valid Windows executable (.exe).");
         }
-        // If release notes declare a SHA-256 digest, enforce it before marking downloaded.
+
+        // Verification phase
+        this.state.phase = "VERIFYING";
+        this.state.downloadedBytes = received;
+        this.state.progressPct = 100;
+        this.state.speedBps = 0;
+        this._emitState();
+
         const shaMatch = String(this.state.releaseNotes || "").match(/SHA-256[^a-fA-F0-9]{0,16}([a-fA-F0-9]{64})/i);
-        const outDir = path.join(this.userDataDir, "updates");
-        fs.mkdirSync(outDir, { recursive: true });
-        const safeName = path.basename(this.state.assetName || `SkySensor-Desktop-${this.state.availableVersion}.exe`);
-        const dest = path.join(outDir, safeName);
-        fs.writeFileSync(dest, buf);
         if (shaMatch) {
           const check = verifyUpdateArtifact({
-            artifactPath: dest,
+            artifactPath: tmpDest,
             expectedSha256: shaMatch[1].toLowerCase(),
             requireSignature: false,
           });
           if (!check.ok) {
-            try { fs.unlinkSync(dest); } catch {}
             throw new Error(check.error);
           }
+          this._log("download_sha_ok", check.sha256);
         }
+
+        fs.renameSync(tmpDest, dest);
         this.downloadedPath = dest;
         this.state.downloadedPath = dest;
         this.state.progressPct = 100;
         this.state.status = "downloaded";
+        this.state.phase = "DOWNLOAD_COMPLETE";
         this.state.error = null;
+        this._log("download_complete", `${dest} (${received} B)`);
         this._emitState();
         return { ok: true, path: dest, state: this.getState() };
       } catch (err) {
+        if (writer) {
+          try { writer.destroy(); } catch {}
+        }
+        try { if (fs.existsSync(tmpDest)) fs.unlinkSync(tmpDest); } catch {}
         const parsed = this._applyError(err);
+        this.state.phase = "ERROR";
+        this._log("download_error", parsed.message || String(err));
         this._emitState();
         return { ok: false, error: parsed.message, state: this.getState() };
+      } finally {
+        this._downloading = false;
       }
     }
     try {
@@ -570,6 +673,8 @@ class DesktopUpdater extends EventEmitter {
 
     const spawner = this._spawnImpl || spawn;
     this._log("spawn_start", targetPath);
+    this.state.phase = "INSTALLING";
+    this._emitState();
     let launched = false;
     let launchError = null;
     try {
@@ -629,6 +734,8 @@ class DesktopUpdater extends EventEmitter {
     }
 
     this._log("install_launched", targetPath);
+    this.state.phase = "RESTART_REQUIRED";
+    this._emitState();
     if (this.app && typeof this.app.quit === "function") {
       setTimeout(() => {
         try {

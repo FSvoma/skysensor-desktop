@@ -16,6 +16,12 @@ contextBridge.exposeInMainWorld("skyDesktop", {
     checkForUpdates: () => ipcRenderer.invoke("desktop:updater:check"),
     downloadUpdate: () => ipcRenderer.invoke("desktop:updater:download"),
     installNow: (opts) => ipcRenderer.invoke("desktop:updater:install", opts),
+    onState: (cb) => {
+      if (typeof cb !== "function") return () => {};
+      const handler = (_ev, st) => cb(st);
+      ipcRenderer.on("desktop:updater:state", handler);
+      return () => ipcRenderer.removeListener("desktop:updater:state", handler);
+    },
   },
   companion: {
     getStatus: () => ipcRenderer.invoke("companion:status"),

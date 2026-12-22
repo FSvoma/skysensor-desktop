@@ -93,24 +93,86 @@
     setJson("out-companion", res);
   }
 
+  function formatMb(bytes) {
+    return (Math.max(0, Number(bytes || 0)) / (1024 * 1024)).toFixed(1);
+  }
+
   function renderUpdater(st) {
     if (!st) return;
     $("sel-upd-channel").value = st.channel || "stable";
-    const kind = st.status === "available" || st.status === "downloaded" ? "ok" : st.status === "error" ? "err" : st.status === "offline" ? "warn" : "";
-    setBadge("upd-badge", st.status || "idle", kind);
-    $("btn-upd-download").hidden = st.status !== "available";
-    $("btn-upd-install").hidden = st.status !== "downloaded";
-    if (st.status === "error") {
+    const phase = st.phase || "";
+    const kind = (st.status === "available" || st.status === "downloaded" || phase === "DOWNLOAD_COMPLETE" || phase === "RESTART_REQUIRED")
+      ? "ok"
+      : (st.status === "error" || phase === "ERROR")
+        ? "err"
+        : (st.status === "offline" || st.status === "downloading" || phase === "PREPARING_DOWNLOAD" || phase === "DOWNLOADING" || phase === "VERIFYING" || phase === "INSTALLING")
+          ? "warn"
+          : "";
+    setBadge("upd-badge", phase || st.status || "idle", kind);
+    const dlBtn = $("btn-upd-download");
+    const instBtn = $("btn-upd-install");
+    const progWrap = $("upd-progress-wrap");
+    const progBar = $("upd-progress");
+    const progTxt = $("upd-progress-text");
+
+    const isBusyDl = phase === "PREPARING_DOWNLOAD" || phase === "DOWNLOADING" || phase === "VERIFYING" || st.status === "downloading";
+    const canRetryDl = st.status === "error" && Boolean(st.downloadUrl);
+    dlBtn.hidden = !(st.status === "available" || isBusyDl || canRetryDl);
+    dlBtn.disabled = isBusyDl;
+    dlBtn.textContent = canRetryDl
+      ? (lang === "en" ? "Retry download" : "Stáhnout znovu")
+      : (lang === "en" ? "Download" : "Stáhnout");
+
+    instBtn.hidden = !(st.status === "downloaded" || phase === "DOWNLOAD_COMPLETE" || phase === "INSTALLING");
+    instBtn.disabled = phase === "INSTALLING";
+
+    if (progWrap && progBar && progTxt) {
+      const showProg = phase === "PREPARING_DOWNLOAD" || phase === "DOWNLOADING" || phase === "VERIFYING" || st.status === "downloading";
+      progWrap.hidden = !showProg;
+      if (showProg) {
+        progBar.value = Math.max(0, Math.min(100, Number(st.progressPct || 0)));
+        if (phase === "PREPARING_DOWNLOAD") {
+          progTxt.textContent = lang === "en" ? "Preparing download…" : "Připravuji stahování…";
+        } else if (phase === "VERIFYING") {
+          progTxt.textContent = lang === "en" ? "Verifying SHA-256…" : "Ověřuji integritu SHA-256…";
+        } else {
+          const total = Number(st.totalBytes || st.assetSize || 0);
+          const got = Number(st.downloadedBytes || 0);
+          const speedMb = Number(st.speedBps || 0) > 0 ? ` · ${formatMb(st.speedBps)} MB/s` : "";
+          progTxt.textContent = total > 0
+            ? `${st.progressPct || 0} % · ${formatMb(got)} / ${formatMb(total)} MB${speedMb}`
+            : `${formatMb(got)} MB${speedMb}`;
+        }
+      }
+    }
+
+    if (st.status === "error" || phase === "ERROR") {
       $("upd-status").textContent = `${dict.updaterErrorPrefix || "Update error"}: ${friendlyError(st.error)}`;
     } else if (st.status === "offline") {
       $("upd-status").textContent = dict.updaterOffline || "Offline — skipped.";
     } else if (st.status === "not_available") {
       $("upd-status").textContent = dict.updaterUpToDate || "You are up to date.";
+    } else if (phase === "PREPARING_DOWNLOAD") {
+      $("upd-status").textContent = lang === "en" ? "Preparing download…" : "Připravuji stahování…";
+    } else if (phase === "DOWNLOADING") {
+      $("upd-status").textContent = lang === "en" ? `Downloading v${st.availableVersion}…` : `Stahuji v${st.availableVersion}…`;
+    } else if (phase === "VERIFYING") {
+      $("upd-status").textContent = lang === "en" ? `Verifying v${st.availableVersion}…` : `Ověřuji v${st.availableVersion}…`;
+    } else if (phase === "INSTALLING") {
+      $("upd-status").textContent = lang === "en" ? "Launching installer…" : "Spouštím instalátor…";
+    } else if (phase === "RESTART_REQUIRED") {
+      $("upd-status").textContent = lang === "en" ? "Installer launched. Restarting…" : "Instalátor spuštěn. Restartuji…";
     } else if (st.status === "available" || st.status === "downloaded") {
-      $("upd-status").textContent = `v${st.availableVersion} (${st.status})`;
+      $("upd-status").textContent = st.status === "downloaded"
+        ? (lang === "en" ? `v${st.availableVersion} downloaded and verified.` : `v${st.availableVersion} stažena a ověřena.`)
+        : `v${st.availableVersion} (${phase || st.status})`;
     } else {
       $("upd-status").textContent = `v${st.currentVersion || "?"}`;
     }
+  }
+
+  if (typeof window.skyDesktop.updater.onState === "function") {
+    window.skyDesktop.updater.onState((st) => renderUpdater(st));
   }
 
   $("btn-save-conn").addEventListener("click", async () => {
@@ -148,8 +210,22 @@
     renderUpdater(res?.state || res);
   });
   $("btn-upd-download").addEventListener("click", async () => {
-    const res = await window.skyDesktop.updater.downloadUpdate();
-    renderUpdater(res?.state || res);
+    const btn = $("btn-upd-download");
+    const progWrap = $("upd-progress-wrap");
+    const progTxt = $("upd-progress-text");
+    if (btn) btn.disabled = true;
+    if (progWrap) progWrap.hidden = false;
+    if (progTxt) progTxt.textContent = lang === "en" ? "Preparing download…" : "Připravuji stahování…";
+    $("upd-status").textContent = lang === "en" ? "Preparing download…" : "Připravuji stahování…";
+    setBadge("upd-badge", "PREPARING_DOWNLOAD", "warn");
+    try {
+      const res = await window.skyDesktop.updater.downloadUpdate();
+      renderUpdater(res?.state || res);
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      $("upd-status").textContent = friendlyError(err?.message);
+      setBadge("upd-badge", "ERROR", "err");
+    }
   });
   $("btn-upd-install").addEventListener("click", async () => {
     const btn = $("btn-upd-install");

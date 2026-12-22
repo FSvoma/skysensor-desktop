@@ -52,6 +52,13 @@ function bootstrap() {
     userDataDir,
     openPathImpl: (p) => shell.openPath(p),
   });
+  updater.on("state", (st) => {
+    for (const w of BrowserWindow.getAllWindows()) {
+      if (w && !w.isDestroyed()) {
+        w.webContents.send("desktop:updater:state", st);
+      }
+    }
+  });
 
   registerDesktopIpc({ ipcMain, store, apiClient, updater });
   registerCompanionIpc({ ipcMain, apiClient, updater });
