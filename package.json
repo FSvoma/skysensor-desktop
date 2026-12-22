@@ -1,6 +1,6 @@
 {
   "name": "skysensor-desktop",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "Unified SkySensor Desktop — combines Companion Tools and Firmware Builder with shared DPAPI credentials and decoupled feature modules.",
   "main": "src/main/main.js",
   "scripts": {

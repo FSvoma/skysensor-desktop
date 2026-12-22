@@ -1,6 +1,7 @@
 "use strict";
 
 const { EventEmitter } = require("events");
+const { spawn } = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -177,6 +178,7 @@ class DesktopUpdater extends EventEmitter {
     this.prefsPath = path.join(this.userDataDir, "desktop-updater-prefs.json");
     this.releasesApiUrl = releasesApiUrl;
     this._fetchImpl = fetchImpl || (typeof fetch === "function" ? fetch : null);
+    this._spawnImpl = null;
     this.busy = false;
     this.busyReason = null;
     this.isSigned = Boolean(app && app.isPackaged && process.env.SKYSENSOR_SIGNED_BUILD === "1");
@@ -433,11 +435,27 @@ class DesktopUpdater extends EventEmitter {
           throw new Error(`Download failed with HTTP ${res?.status || 0}.`);
         }
         const buf = Buffer.from(await res.arrayBuffer());
+        if (buf.length < 1024 || buf[0] !== 0x4D || buf[1] !== 0x5A) {
+          throw new Error("Downloaded update file is not a valid Windows executable (.exe).");
+        }
+        // If release notes declare a SHA-256 digest, enforce it before marking downloaded.
+        const shaMatch = String(this.state.releaseNotes || "").match(/SHA-256[^a-fA-F0-9]{0,16}([a-fA-F0-9]{64})/i);
         const outDir = path.join(this.userDataDir, "updates");
         fs.mkdirSync(outDir, { recursive: true });
         const safeName = path.basename(this.state.assetName || `SkySensor-Desktop-${this.state.availableVersion}.exe`);
         const dest = path.join(outDir, safeName);
         fs.writeFileSync(dest, buf);
+        if (shaMatch) {
+          const check = verifyUpdateArtifact({
+            artifactPath: dest,
+            expectedSha256: shaMatch[1].toLowerCase(),
+            requireSignature: false,
+          });
+          if (!check.ok) {
+            try { fs.unlinkSync(dest); } catch {}
+            throw new Error(check.error);
+          }
+        }
         this.downloadedPath = dest;
         this.state.downloadedPath = dest;
         this.state.progressPct = 100;
@@ -486,7 +504,25 @@ class DesktopUpdater extends EventEmitter {
       return { ok: true };
     }
     if (this.downloadedPath && this.state.status === "downloaded" && fs.existsSync(this.downloadedPath)) {
-      return { ok: true, path: this.downloadedPath, mode: "manual_installer" };
+      const spawner = this._spawnImpl || spawn;
+      try {
+        const child = spawner(this.downloadedPath, [], {
+          detached: true,
+          stdio: "ignore",
+          windowsHide: false,
+        });
+        if (child && typeof child.unref === "function") child.unref();
+        if (this.app && typeof this.app.quit === "function") {
+          setTimeout(() => {
+            try { this.app.quit(); } catch {}
+          }, 300);
+        }
+        return { ok: true, path: this.downloadedPath, mode: "spawned_installer" };
+      } catch (err) {
+        const parsed = this._applyError(err);
+        this._emitState();
+        return { ok: false, error: parsed.message || "Failed to launch installer." };
+      }
     }
     return { ok: false, error: "No downloaded update ready to install." };
   }

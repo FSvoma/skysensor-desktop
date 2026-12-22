@@ -152,7 +152,14 @@
     renderUpdater(res?.state || res);
   });
   $("btn-upd-install").addEventListener("click", async () => {
-    const res = await window.skyDesktop.updater.installNow();
+    let res = await window.skyDesktop.updater.installNow();
+    if (!res?.ok && res?.code === "UNSIGNED_BUILD_GUARD") {
+      const confirmed = confirm(lang === "en"
+        ? "This build is not Authenticode-signed. Launch the downloaded installer and restart SkySensor Desktop now?"
+        : "Toto sestavení není digitálně podepsáno. Spustit stažený instalátor a restartovat SkySensor Desktop?");
+      if (!confirmed) return;
+      res = await window.skyDesktop.updater.installNow({ forceUnsignedConfirmed: true });
+    }
     if (!res?.ok) $("upd-status").textContent = friendlyError(res?.error);
   });
 

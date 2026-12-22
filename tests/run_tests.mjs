@@ -192,6 +192,50 @@ assert.strictEqual(resOffline.ok, false, "Network error must NOT report ok=true"
 assert.strictEqual(resOffline.state.status, "offline", "Network error must NOT report not_available");
 console.log("  GitHub Releases API updater OK (alpha.1->alpha.2 available, up-to-date, stable ignores alpha, offline error)");
 
+// Verify real download, PE header check, SHA-256 check, and detached installer spawn + app.quit()
+const fakeExeBuf = Buffer.concat([Buffer.from("MZ"), Buffer.alloc(2048, 0x90)]);
+const fakeExeHash = crypto.createHash("sha256").update(fakeExeBuf).digest("hex");
+let spawnedPath = null;
+let appQuitCalled = false;
+const ghFlow = new DesktopUpdater({
+  app: { isPackaged: true, quit: () => { appQuitCalled = true; } },
+  pkgVersion: "0.1.0-alpha.3",
+  userDataDir: path.join(tmpDir, "upd-gh-flow"),
+  fetchImpl: async (url) => {
+    if (String(url).includes("/releases")) {
+      return {
+        ok: true,
+        json: async () => [{
+          tag_name: "v0.1.0-alpha.4",
+          prerelease: true,
+          draft: false,
+          body: `SHA-256: \`${fakeExeHash}\``,
+          html_url: "https://example/a4",
+          assets: [{ name: "SkySensor.Desktop.Setup.0.1.0-alpha.4.exe", size: fakeExeBuf.length, browser_download_url: "https://example/a4.exe" }],
+        }],
+      };
+    }
+    return { ok: true, arrayBuffer: async () => fakeExeBuf };
+  },
+});
+ghFlow._spawnImpl = (p) => { spawnedPath = p; return { unref() {} }; };
+const fChk = await ghFlow.checkForUpdates();
+assert.strictEqual(fChk.state.status, "available");
+assert.strictEqual(fChk.state.availableVersion, "0.1.0-alpha.4");
+const fDl = await ghFlow.downloadUpdate();
+assert.strictEqual(fDl.ok, true);
+assert.strictEqual(fDl.state.status, "downloaded");
+assert.ok(fs.existsSync(fDl.path));
+const fGuard = ghFlow.installNow();
+assert.strictEqual(fGuard.code, "UNSIGNED_BUILD_GUARD");
+const fInst = ghFlow.installNow({ forceUnsignedConfirmed: true });
+assert.strictEqual(fInst.ok, true);
+assert.strictEqual(fInst.mode, "spawned_installer");
+assert.strictEqual(spawnedPath, fDl.path);
+await new Promise((r) => setTimeout(r, 380));
+assert.strictEqual(appQuitCalled, true, "App must quit after spawning installer");
+console.log("  GitHub updater download + PE/SHA-256 + installer spawn + quit OK");
+
 console.log("=== 5. Decoupled IPC Namespaces & Real Ported Engines ===");
 const channels = new Map();
 const fakeIpc = {
